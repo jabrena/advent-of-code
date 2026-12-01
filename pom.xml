@@ -87,6 +87,7 @@
         <module>2017</module>
         <module>2016</module>
         <module>2015</module>
+        <module>2026</module>
         <module>third-party</module>
         <module>jacoco-report-aggregated</module>
     </modules>
