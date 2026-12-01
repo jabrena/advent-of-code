@@ -10,3 +10,5 @@ CURSOR-RULES-JAVA.md
 
 .allure/
 allure-results/
+
+.DS_Store

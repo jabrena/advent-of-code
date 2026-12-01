@@ -16,6 +16,11 @@
 
     <dependencies>
         <dependency>
+            <groupId>jab.aoc</groupId>
+            <artifactId>advent-of-code-2026</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
             <groupId>info.jab</groupId>
             <artifactId>third-party</artifactId>
             <version>${project.version}</version>
