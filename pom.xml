@@ -34,7 +34,7 @@
         <guava.version>33.5.0-jre</guava.version>
         <commons-lang3.version>3.20.0</commons-lang3.version>
         <eclipse-collections.version>13.0.0</eclipse-collections.version>
-        <jackson.version>2.20.1</jackson.version>
+        <jackson.version>2.21.0</jackson.version>
         <jol.version>0.17</jol.version>
         <jmh.version>1.37</jmh.version>
         <javafx.version>25.0.1</javafx.version>
@@ -45,8 +45,8 @@
         <tablesaw.version>0.44.4</tablesaw.version>
 
         <!-- Testing dependency versions -->
-        <junit.version>5.14.1</junit.version>
-        <junit.platform.version>6.0.2</junit.platform.version>
+        <junit.version>6.0.2</junit.version>
+        <junit.platform.version>1.14.1</junit.platform.version>
         <assertj-core.version>3.27.6</assertj-core.version>
         <mockito-core.version>5.21.0</mockito-core.version>
         <fray.version>0.7.1</fray.version>
@@ -57,7 +57,7 @@
         <maven-plugin-clean.version>3.5.0</maven-plugin-clean.version>
         <maven-plugin-surefire.version>3.5.4</maven-plugin-surefire.version>
         <maven-plugin-surefire-report.version>3.5.4</maven-plugin-surefire-report.version>
-        <maven-plugin-versions.version>2.20.1</maven-plugin-versions.version>
+        <maven-plugin-versions.version>2.21.0</maven-plugin-versions.version>
         <maven-plugin-exec.version>3.6.2</maven-plugin-exec.version>
         <maven-plugin-sonar.version>5.5.0.6356</maven-plugin-sonar.version>
         <maven-plugin-jacoco.version>0.8.14</maven-plugin-jacoco.version>
@@ -87,6 +87,7 @@
         <module>2017</module>
         <module>2016</module>
         <module>2015</module>
+        <module>2026</module>
         <module>third-party</module>
         <module>jacoco-report-aggregated</module>
     </modules>
