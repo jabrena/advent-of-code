@@ -22,11 +22,6 @@ class ResourceLinesTest {
     }
 
     @Test
-    void stream() {
-        assertNotNull(ResourceLines.stream("/file.txt"));
-    }
-
-    @Test
     void list() {
         assertEquals(List.of("1", "2", "3", "4", "5"), ResourceLines.list("/file.txt"));
     }

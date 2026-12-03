@@ -1,5 +1,7 @@
 package com.putoet.resources;
 
+import com.google.errorprone.annotations.MustBeClosed;
+
 import java.util.Arrays;
 import java.util.List;
 import java.util.function.Function;
@@ -37,9 +39,9 @@ public class CSV {
      * @throws IllegalArgumentException if the resource does not exist or the URL is invalid
      */
     public static List<List<String>> list(String resourceName, String regex) {
-        return stream(resourceName, regex)
-                .map(Stream::toList)
-                .toList();
+        try (var lines = stream(resourceName, regex)) {
+            return lines.map(Stream::toList).toList();
+        }
     }
 
     /**
@@ -60,9 +62,9 @@ public class CSV {
      * @throws IllegalArgumentException if the resource does not exist or the URL is invalid
      */
     public static List<String> flatList(String resourceName, String regex) {
-        return stream(resourceName, regex)
-                .flatMap(stream -> stream)
-                .toList();
+        try (var lines = stream(resourceName, regex)) {
+            return lines.flatMap(stream -> stream).toList();
+        }
     }
 
     /**
@@ -85,9 +87,9 @@ public class CSV {
      * @throws IllegalArgumentException if the resource does not exist or the URL is invalid
      */
     public static <T> List<List<T>> list(String resourceName, String regex, Function<String,T> mapper) {
-        return stream(resourceName, regex)
-                .map(stream -> stream.map(mapper).toList())
-                .toList();
+        try (var lines = stream(resourceName, regex)) {
+            return lines.map(stream -> stream.map(mapper).toList()).toList();
+        }
     }
 
     /**
@@ -110,9 +112,9 @@ public class CSV {
      * @throws IllegalArgumentException if the resource does not exist or the URL is invalid
      */
     public static <T> List<T> flatList(String resourceName, String regex, Function<String,T> mapper) {
-        return stream(resourceName, regex)
-                .flatMap(stream -> stream.map(mapper))
-                .toList();
+        try (var lines = stream(resourceName, regex)) {
+            return lines.flatMap(stream -> stream.map(mapper)).toList();
+        }
     }
 
     /**
@@ -122,8 +124,9 @@ public class CSV {
      * @return A Stream of Stream of Strings for the given resource name
      * @throws IllegalArgumentException if the resource does not exist or the URL is invalid
      */
+    @MustBeClosed
     private static Stream<Stream<String>> stream(String resourceName, String regex) {
-        return ResourceLines.stream(resourceName)
+        return ResourceLines.list(resourceName).stream()
                 .map(line -> line.split(regex))
                 .map(Arrays::stream);
     }
