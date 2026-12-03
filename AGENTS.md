@@ -5,12 +5,21 @@ This document helps AI models understand how to locate and use reports, tests, a
 ## Project Structure
 
 This is a multi-module Maven project organized by year:
-- Each year (2015-2025) is a separate Maven module
+- Each year (2015-2026) is a separate Maven module. The reactor also contains shared `commons`, `third-party`, and `jacoco-report-aggregated` modules.
 - Main source code: `{YEAR}/src/main/java/info/jab/aoc{YEAR}/day{X}/`
 - Test code: `{YEAR}/src/test/java/info/jab/aoc{YEAR}/day{X}/`
 - Benchmark code: `{YEAR}/src/benchmarks/java/info/jab/aoc{YEAR}/day{X}/` (2025 only)
 - Test resources: `{YEAR}/src/test/resources/day{X}/`
 - Benchmark resources: `{YEAR}/src/benchmarks/resources/benchmarks/day{X}/` (2025 only)
+
+The 2026 module currently contains Days 1–3, their tests and input resources, and JavaFX visualizations. It does not currently contain benchmarks or a module-specific README.
+
+### Build Configuration
+
+- The project targets Java 27; Maven 3.9.10 or newer is required by the build enforcer.
+- Shared JVM flags, including the module exports required by Error Prone, are stored in `.mvn/jvm.config`.
+- The Maven compiler runs Error Prone and treats compiler warnings as errors. A clean compile or test run therefore reports both Java compiler warnings and Error Prone findings.
+- Run `./mvnw validate` before changing project documentation or build configuration.
 
 ## Reports
 
@@ -40,7 +49,7 @@ This is a multi-module Maven project organized by year:
 **Naming Convention**: `Day{X}Test.java` where `{X}` is the day number (e.g., `Day1Test.java`)
 
 **Test Structure**:
-- Tests follow JUnit 5 conventions
+- Tests follow JUnit 6 conventions
 - Each test class typically contains:
   - `should_solve_day{X}_part1()` - Tests Part 1 solution
   - `should_solve_day{X}_part2()` - Tests Part 2 solution
@@ -69,21 +78,27 @@ class Day1Test {
 
 **Run all tests for a year**:
 ```bash
-./mvnw clean test -pl {YEAR}
+./mvnw clean test -pl {YEAR} -am
 ```
 
 **Run tests for a specific day**:
 ```bash
-./mvnw test -Dtest=info.jab.aoc{YEAR}.day{X}.Day{X}Test -pl {YEAR}
+./mvnw test -Dtest=info.jab.aoc{YEAR}.day{X}.Day{X}Test -pl {YEAR} -am
 ```
 
 **Example**:
 ```bash
 # Run all 2025 tests
-./mvnw clean test -pl 2025
+./mvnw clean test -pl 2025 -am
 
 # Run Day 1 tests only
-./mvnw test -Dtest=info.jab.aoc2025.day1.Day1Test -pl 2025
+./mvnw test -Dtest=info.jab.aoc2025.day1.Day1Test -pl 2025 -am
+
+# Run all current 2026 tests
+./mvnw clean test -pl 2026 -am
+
+# Run the 2026 Day 1 tests only
+./mvnw test -Dtest=info.jab.aoc2026.day1.Day1Test -pl 2026 -am
 ```
 
 ### Finding Tests
@@ -91,10 +106,10 @@ class Day1Test {
 **Search for test files**:
 ```bash
 # Find all test files for a year
-find {YEAR}/src/test -name "*Test.java"
+rg --files {YEAR}/src/test -g '*Test.java'
 
 # Find test for a specific day
-find {YEAR}/src/test -name "Day{X}Test.java"
+rg --files {YEAR}/src/test -g 'Day{X}Test.java'
 ```
 
 **In codebase search**:
@@ -165,7 +180,7 @@ public class Day1Benchmark {
 - Day 5: Compares `Range`, `Range2`, `Range3`
 - Day 6: Compares `MathBlock`, `MathBlock2`
 - Day 7: Measures `BeamPathCounter` performance
-- Day 8: Compares `PointCluster`, `PointCluster2`
+- Day 8: Compares `PointCluster`, `PointCluster2`, `PointCluster3`
 - Day 9: Measures `MaxRectangleArea` performance
 - Day 10: Measures `ButtonPressOptimizer` performance
 - Day 11: Measures `GraphPathCounter` performance
@@ -196,7 +211,7 @@ public class Day1Benchmark {
 **Finding Benchmark Results**:
 ```bash
 # List all benchmark results
-find 2025/src/benchmarks/resources/benchmarks -name "*.json"
+rg --files 2025/src/benchmarks/resources/benchmarks -g '*.json'
 
 # View a specific benchmark result
 cat 2025/src/benchmarks/resources/benchmarks/day1/Day1Benchmark.json
@@ -207,10 +222,10 @@ cat 2025/src/benchmarks/resources/benchmarks/day1/Day1Benchmark.json
 **Search for benchmark files**:
 ```bash
 # Find all benchmark classes
-find 2025/src/benchmarks -name "*Benchmark.java"
+rg --files 2025/src/benchmarks -g '*Benchmark.java'
 
 # Find benchmark for a specific day
-find 2025/src/benchmarks -path "*/day{X}/*Benchmark.java"
+rg --files 2025/src/benchmarks | rg "/day{X}/.*Benchmark\.java$"
 ```
 
 **In codebase search**:
@@ -233,10 +248,10 @@ find 2025/src/benchmarks -path "*/day{X}/*Benchmark.java"
 
 ```bash
 # Run all tests for a year
-./mvnw clean test -pl {YEAR}
+./mvnw clean test -pl {YEAR} -am
 
 # Run specific test
-./mvnw test -Dtest=info.jab.aoc{YEAR}.day{X}.Day{X}Test -pl {YEAR}
+./mvnw test -Dtest=info.jab.aoc{YEAR}.day{X}.Day{X}Test -pl {YEAR} -am
 
 # Run benchmark (2025 only)
 ./mvnw clean test -Pbenchmarks \
@@ -246,10 +261,15 @@ find 2025/src/benchmarks -path "*/day{X}/*Benchmark.java"
   -pl 2025 -am
 
 # Find test files
-find {YEAR}/src/test -name "*Test.java"
+rg --files {YEAR}/src/test -g '*Test.java'
 
 # Find benchmark files (2025 only)
-find 2025/src/benchmarks -name "*Benchmark.java"
+rg --files 2025/src/benchmarks -g '*Benchmark.java'
+
+# Run a JavaFX visualization (2025 or 2026)
+./mvnw -pl {YEAR} exec:java \
+  -Dexec.mainClass="info.jab.aoc{YEAR}.day{X}.{VisualizationClass}" \
+  -Dexec.classpathScope=test
 ```
 
 ## Best Practices for AI Models
@@ -342,7 +362,7 @@ int value = map.getIfAbsent(key, Integer.MAX_VALUE);
 ---
 
 #### 3. **FastUtil** (`it.unimi.dsi:fastutil`)
-**Version**: 8.5.12
+**Version**: 8.5.18
 **Purpose**: Fast and compact type-specific collections for primitives
 
 **Key Classes**:
@@ -456,7 +476,7 @@ df.collect(row -> {
 ---
 
 #### 9. **Agrona** (`org.agrona:agrona`)
-**Version**: 2.3.1
+**Version**: 2.4.0
 **Purpose**: High-performance data structures and utilities
 
 **Note**: Available in project. Check codebase for specific usage patterns.
@@ -465,8 +485,8 @@ df.collect(row -> {
 
 ### Testing Libraries
 
-#### 1. **JUnit 5** (`org.junit.jupiter:junit-jupiter`)
-**Version**: 5.14.1
+#### 1. **JUnit 6** (`org.junit.jupiter:junit-jupiter`)
+**Version**: 6.1.3
 **Purpose**: Modern testing framework for Java
 
 **Key Features**:
@@ -475,7 +495,7 @@ df.collect(row -> {
 - Test lifecycle management
 - Extensions
 
-**Usage**: All test files use JUnit 5.
+**Usage**: All test files use JUnit 6.
 
 ---
 
@@ -535,10 +555,10 @@ then(result).isEqualTo(expected);
 ### UI Libraries
 
 #### 1. **JavaFX** (`org.openjfx:javafx-controls`, `javafx-graphics`)
-**Version**: 25.0.1
+**Version**: 27.0.1.1
 **Purpose**: JavaFX for visualizations
 
-**Usage**: Used for visualizations in 2025 module:
+**Usage**: Used for visualizations in the 2025 and 2026 modules:
 - Day 1: `Day1Visualization`
 - Day 3: `Day3Visualization`
 - Day 4: `Day4Visualization`
@@ -546,6 +566,7 @@ then(result).isEqualTo(expected);
 - Day 7: `BeamPathVisualization`
 - Day 8: `PointClusterVisualization`
 - Day 9: `RectangleAreaVisualization`
+- 2026 Days 1–3: `Day1Visualization`, `Day2Visualization`, `Day3Visualization`
 
 **Running Visualizations**:
 ```bash
@@ -557,7 +578,7 @@ then(result).isEqualTo(expected);
 ### Data Processing Libraries
 
 #### 1. **Jackson** (`com.fasterxml.jackson.core:jackson-databind`)
-**Version**: 2.20.1
+**Version**: 2.21.0
 **Purpose**: JSON processing library
 
 **Note**: Available in project. Check codebase for specific usage patterns.
@@ -584,7 +605,7 @@ When choosing libraries for new solutions:
    - Use **Putoet ResourceLines** for reading input files
 
 5. **Testing**:
-   - Use **JUnit 5** for test structure
+   - Use **JUnit 6** for test structure
    - Use **AssertJ** for fluent assertions
    - Use **JMH** for performance benchmarks
 
@@ -596,16 +617,16 @@ When choosing libraries for new solutions:
 **Search for library imports**:
 ```bash
 # Find FastUtil usage
-grep -r "import it.unimi.dsi.fastutil" 2025/src/main
+rg "import it\.unimi\.dsi\.fastutil" 2025/src/main 2026/src/main
 
 # Find Eclipse Collections usage
-grep -r "import org.eclipse.collections" 2025/src/main
+rg "import org\.eclipse\.collections" 2025/src/main 2026/src/main
 
 # Find DataFrame usage
-grep -r "import.*dataframe" 2025/src/main
+rg "import.*dataframe" 2025/src/main 2026/src/main
 
 # Find Putoet utilities
-grep -r "import com.putoet" 2025/src/main
+rg "import com\.putoet" 2025/src/main 2026/src/main
 ```
 
 **Check dependencies**:
@@ -614,7 +635,7 @@ grep -r "import com.putoet" 2025/src/main
 ./mvnw dependency:tree -pl 2025
 
 # View dependency versions
-cat pom.xml | grep -A 1 "version>"
+rg -n "<version>|<java.version>" pom.xml
 ```
 
 ## Additional Resources
