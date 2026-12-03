@@ -67,7 +67,7 @@ final class WaypointRobot {
 
     private String readProgram(final String fileName) {
         return ResourceLines.list(fileName).stream()
-                .map(String::trim)
+                .map(String::strip)
                 .filter(line -> !line.isEmpty())
                 .reduce("", String::concat);
     }

@@ -25,7 +25,7 @@ final class DustyShed implements Solver<Long> {
     private Long productOfThree(final String fileName, final Comparator<Map.Entry<Long, Long>> comparator) {
         final Map<Long, Long> frequencies = ResourceLines.list(fileName).stream()
                 .filter(line -> !line.isBlank())
-                .map(String::trim)
+                .map(String::strip)
                 .map(Long::parseLong)
                 .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
 

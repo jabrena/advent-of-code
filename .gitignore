@@ -12,3 +12,6 @@ CURSOR-RULES-JAVA.md
 allure-results/
 
 .DS_Store
+
+.agents
+.claude
