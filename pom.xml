@@ -31,7 +31,7 @@
         <jcolor.version>5.5.1</jcolor.version>
         <putoet.aoc.version>1.7.0</putoet.aoc.version>
         <combinatoricslib3.version>3.4.0</combinatoricslib3.version>
-        <guava.version>33.5.0-jre</guava.version>
+        <guava.version>33.8.0-jre</guava.version>
         <commons-lang3.version>3.20.0</commons-lang3.version>
         <eclipse-collections.version>13.0.0</eclipse-collections.version>
         <jackson.version>2.21.0</jackson.version>
