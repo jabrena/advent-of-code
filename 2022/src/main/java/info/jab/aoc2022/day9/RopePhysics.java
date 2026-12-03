@@ -60,9 +60,9 @@ class RopePhysics {
 
     public void setInitialState() {
         ReadWriteLock lock = new ReentrantReadWriteLock();
-        Lock readLock = lock.readLock();
+        Lock writeLock = lock.writeLock();
+        writeLock.lock();
         try {
-            readLock.lock();
             this.currentHX = cellsH.length / 2;
             this.currentHY = cellsH.length / 2;
             this.currentTX = this.currentHX;
@@ -72,7 +72,7 @@ class RopePhysics {
             cellsS[this.currentTY][this.currentTX] = true;
             cellsVisited.set(this.currentTX, this.currentTY, '#');
         } finally {
-            readLock.unlock();
+            writeLock.unlock();
         }
     }
 
@@ -103,14 +103,11 @@ class RopePhysics {
         this.cellsH[this.currentHY][this.currentHX] = false;
 
         //Update HEAD to the new cell
-        if (direction == Direction.R) {
-            this.currentHX += 1;
-        } else if (direction == Direction.L) {
-            this.currentHX -= 1;
-        } else if (direction == Direction.U) {
-            this.currentHY -= 1;
-        } else if (direction == Direction.D) {
-            this.currentHY += 1;
+        switch (direction) {
+            case R -> this.currentHX += 1;
+            case L -> this.currentHX -= 1;
+            case U -> this.currentHY -= 1;
+            case D -> this.currentHY += 1;
         }
         this.cellsH[this.currentHY][this.currentHX] = true;
         //End Transaction
@@ -122,38 +119,43 @@ class RopePhysics {
         this.cellsT[this.currentTY][this.currentTX] = false;
 
         //Update Tail to the new cell
-        if (direction == Direction.R) {
-            this.currentTX += 1;
-            if (this.currentHY < this.currentTY) {
-                this.currentTY -= 1;
-            }
-            if (this.currentHY > this.currentTY) {
-                this.currentTY += 1;
-            }
-        } else if (direction == Direction.L) {
-            this.currentTX -= 1;
-            if (this.currentHY < this.currentTY) {
-                this.currentTY -= 1;
-            }
-            if (this.currentHY > this.currentTY) {
-                this.currentTY += 1;
-            }
-        } else if (direction == Direction.U) {
-            this.currentTY -= 1;
-            //Diagonal adjustment
-            if (this.currentHX > this.currentTX) {
+        switch (direction) {
+            case R -> {
                 this.currentTX += 1;
+                if (this.currentHY < this.currentTY) {
+                    this.currentTY -= 1;
+                }
+                if (this.currentHY > this.currentTY) {
+                    this.currentTY += 1;
+                }
             }
-            if (this.currentHX < this.currentTX) {
+            case L -> {
                 this.currentTX -= 1;
+                if (this.currentHY < this.currentTY) {
+                    this.currentTY -= 1;
+                }
+                if (this.currentHY > this.currentTY) {
+                    this.currentTY += 1;
+                }
             }
-        } else if (direction == Direction.D) {
-            this.currentTY += 1;
-            if (this.currentHX > this.currentTX) {
-                this.currentTX -= 1;
+            case U -> {
+                this.currentTY -= 1;
+                //Diagonal adjustment
+                if (this.currentHX > this.currentTX) {
+                    this.currentTX += 1;
+                }
+                if (this.currentHX < this.currentTX) {
+                    this.currentTX -= 1;
+                }
             }
-            if (this.currentHX < this.currentTX) {
-                this.currentTX += 1;
+            case D -> {
+                this.currentTY += 1;
+                if (this.currentHX > this.currentTX) {
+                    this.currentTX -= 1;
+                }
+                if (this.currentHX < this.currentTX) {
+                    this.currentTX += 1;
+                }
             }
         }
         this.cellsT[this.currentTY][this.currentTX] = true;

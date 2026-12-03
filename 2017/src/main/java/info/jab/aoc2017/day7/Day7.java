@@ -1,5 +1,7 @@
 package info.jab.aoc2017.day7;
 
+import com.google.common.base.CharMatcher;
+import com.google.common.base.Splitter;
 import info.jab.aoc.Day;
 import com.putoet.resources.ResourceLines;
 import java.util.ArrayList;
@@ -10,6 +12,10 @@ import java.util.Map;
 import java.util.Set;
 
 public class Day7 implements Day<String> {
+
+    private static final Splitter ARROW_SPLITTER = Splitter.on("->");
+    private static final Splitter WHITESPACE_SPLITTER = Splitter.on(CharMatcher.whitespace()).omitEmptyStrings();
+    private static final Splitter CHILDREN_SPLITTER = Splitter.on(',').trimResults();
 
     private static class Program {
         String name;
@@ -28,17 +34,17 @@ public class Day7 implements Day<String> {
                 continue;
             }
             
-            String[] parts = line.split("->");
-            String firstPart = parts[0].trim();
+            List<String> parts = ARROW_SPLITTER.splitToList(line);
+            String firstPart = parts.getFirst().trim();
             
             // Parse program name and weight
-            String programName = firstPart.split("\\s+")[0];
+            String programName = WHITESPACE_SPLITTER.splitToList(firstPart).getFirst();
             allPrograms.add(programName);
             
             // If there are children, add them to the children set
-            if (parts.length > 1) {
-                String childrenPart = parts[1].trim();
-                String[] childNames = childrenPart.split(",\\s*");
+            if (parts.size() > 1) {
+                String childrenPart = parts.get(1).trim();
+                List<String> childNames = CHILDREN_SPLITTER.splitToList(childrenPart);
                 for (String childName : childNames) {
                     children.add(childName.trim());
                 }
@@ -68,18 +74,19 @@ public class Day7 implements Day<String> {
             }
             
             Program program = new Program();
-            String[] parts = line.split("->");
-            String firstPart = parts[0].trim();
+            List<String> parts = ARROW_SPLITTER.splitToList(line);
+            String firstPart = parts.getFirst().trim();
             
             // Parse program name and weight
-            String[] nameWeight = firstPart.split("\\s+");
-            program.name = nameWeight[0];
-            program.weight = Integer.parseInt(nameWeight[1].substring(1, nameWeight[1].length() - 1));
+            List<String> nameWeight = WHITESPACE_SPLITTER.splitToList(firstPart);
+            program.name = nameWeight.getFirst();
+            String weight = nameWeight.get(1);
+            program.weight = Integer.parseInt(weight.substring(1, weight.length() - 1));
             
             // Parse children if any
-            if (parts.length > 1) {
-                String childrenPart = parts[1].trim();
-                String[] childNames = childrenPart.split(",\\s*");
+            if (parts.size() > 1) {
+                String childrenPart = parts.get(1).trim();
+                List<String> childNames = CHILDREN_SPLITTER.splitToList(childrenPart);
                 for (String childName : childNames) {
                     program.children.add(childName.trim());
                     children.add(childName.trim());

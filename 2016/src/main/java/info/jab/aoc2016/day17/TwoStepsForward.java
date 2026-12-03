@@ -4,7 +4,8 @@ import com.putoet.resources.ResourceLines;
 import com.putoet.security.MD5;
 import info.jab.aoc.Solver;
 
-import java.util.LinkedList;
+import java.util.ArrayDeque;
+import java.util.Locale;
 import java.util.Queue;
 
 /**
@@ -35,7 +36,7 @@ public final class TwoStepsForward implements Solver<String> {
      * Find the shortest path to the vault using BFS
      */
     private String findShortestPath(final String passcode) {
-        Queue<VaultState> queue = new LinkedList<>();
+        Queue<VaultState> queue = new ArrayDeque<>();
         queue.offer(new VaultState(0, 0, ""));
 
         while (!queue.isEmpty()) {
@@ -47,7 +48,7 @@ public final class TwoStepsForward implements Solver<String> {
             }
 
             // Get open doors based on MD5 hash
-            String hash = MD5.hash(passcode + current.path()).toLowerCase();
+            String hash = MD5.hash(passcode + current.path()).toLowerCase(Locale.ROOT);
             boolean[] doors = getOpenDoors(hash);
 
             // Try moving in each direction
@@ -82,7 +83,7 @@ public final class TwoStepsForward implements Solver<String> {
         }
 
         // Get open doors based on MD5 hash
-        String hash = MD5.hash(passcode + path).toLowerCase();
+        String hash = MD5.hash(passcode + path).toLowerCase(Locale.ROOT);
         boolean[] doors = getOpenDoors(hash);
 
         int maxLength = -1;

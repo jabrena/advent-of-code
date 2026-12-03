@@ -48,7 +48,7 @@ public class RobotMotion {
             for (int y = grid.minY(); y < grid.maxY(); y++) {
                 char cell = grid.get(x, y);
                 if (cell != '.') {
-                    int count = Character.isDigit(cell) ? Character.getNumericValue(cell) : 1;
+                    int count = Character.isDigit(cell) ? Character.digit(cell, 10) : 1;
                     if (x > midX && y < midY) quadrants[0] += count;
                     else if (x < midX && y < midY) quadrants[1] += count;
                     else if (x < midX && y > midY) quadrants[2] += count;

@@ -1,11 +1,9 @@
 package info.jab.aoc2022.day7;
 
-import java.util.regex.Pattern;
-
+import java.util.ArrayDeque;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Stack;
 import java.util.function.Function;
 
 /**
@@ -20,11 +18,9 @@ class FileSystemRecreation {
         // Utility class - prevent instantiation
     }
 
-    private static final Pattern SPACE_SEPARATOR_PATTERN = Pattern.compile(" ");
-
     public static final Function<List<String>, Map<String, Long>> from = data -> {
         Map<String, Long> fsAsMap = new HashMap<>();
-        var paths = new Stack<String>();
+        var paths = new ArrayDeque<String>();
         for (var line : data) {
             //Case: Empty
             if (line.isEmpty()) {
@@ -32,14 +28,14 @@ class FileSystemRecreation {
             } else if (line.startsWith("$ cd")) {
                 //Case $ cd
                 if (line.equals("$ cd ..")) {
-                    paths.pop();
+                    paths.removeLast();
                 } else {
-                    var dirName = SPACE_SEPARATOR_PATTERN.split(line)[2];
-                    paths.add(paths.isEmpty() ? dirName : paths.peek() + dirName + "/");
+                    var dirName = line.substring(5);
+                    paths.addLast(paths.isEmpty() ? dirName : paths.peekLast() + dirName + "/");
                 }
             } else if (!line.equals("$ ls") && !line.startsWith("dir")) {
                 //Case: file (not $ ls and not dir)
-                long weight = Long.parseLong(SPACE_SEPARATOR_PATTERN.split(line)[0]);
+                long weight = Long.parseLong(line.substring(0, line.indexOf(' ')));
                 paths.forEach(p -> fsAsMap.put(p, fsAsMap.getOrDefault(p, 0L) + weight));
             }
         }

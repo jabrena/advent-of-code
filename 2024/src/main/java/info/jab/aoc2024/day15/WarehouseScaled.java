@@ -1,6 +1,5 @@
 package info.jab.aoc2024.day15;
 
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -19,28 +18,24 @@ import com.putoet.resources.ResourceLines;
 //WIP, it solves the problem, but it is possible to improve the code. Tomorrow, it will be a new day.
 public class WarehouseScaled {
 
-    public record InputData(List<String> grid, char[] commands) {
+    public record InputData(List<String> grid, String commands) {
         @Override
         public boolean equals(Object obj) {
             if (this == obj) return true;
-            if (obj == null || getClass() != obj.getClass()) return false;
-            InputData inputData = (InputData) obj;
-            return Objects.equals(grid, inputData.grid) &&
-                   Arrays.equals(commands, inputData.commands);
+            if (!(obj instanceof InputData inputData)) return false;
+            return Objects.equals(grid, inputData.grid) && Objects.equals(commands, inputData.commands);
         }
 
         @Override
         public int hashCode() {
-            int result = Objects.hash(grid);
-            result = 31 * result + Arrays.hashCode(commands);
-            return result;
+            return Objects.hash(grid, commands);
         }
 
         @Override
         public String toString() {
             return "InputData{" +
                    "grid=" + grid +
-                   ", commands=" + Arrays.toString(commands) +
+                   ", commands=" + commands +
                    '}';
         }
     }
@@ -54,7 +49,7 @@ public class WarehouseScaled {
             .skip((long) grid.size() + 1)
             .collect(Collectors.joining());
 
-        return new InputData(grid, commands.toCharArray());
+        return new InputData(grid, commands);
     }
 
     //Convert original grid to another using some rules
@@ -70,18 +65,26 @@ public class WarehouseScaled {
                 char current = grid.get(x, y);
                 int newX = (x - grid.minX()) * 2; // Adjust x coordinate for expansion
 
-                if (current == '#') {
-                    newArray[y - grid.minY()][newX] = '#';
-                    newArray[y - grid.minY()][newX + 1] = '#';
-                } else if (current == '.') {
-                    newArray[y - grid.minY()][newX] = '.';
-                    newArray[y - grid.minY()][newX + 1] = '.';
-                } else if (current == 'O') {
-                    newArray[y - grid.minY()][newX] = '[';
-                    newArray[y - grid.minY()][newX + 1] = ']';
-                } else if (current == '@') {
-                    newArray[y - grid.minY()][newX] = '@';
-                    newArray[y - grid.minY()][newX + 1] = '.';
+                switch (current) {
+                    case '#' -> {
+                        newArray[y - grid.minY()][newX] = '#';
+                        newArray[y - grid.minY()][newX + 1] = '#';
+                    }
+                    case '.' -> {
+                        newArray[y - grid.minY()][newX] = '.';
+                        newArray[y - grid.minY()][newX + 1] = '.';
+                    }
+                    case 'O' -> {
+                        newArray[y - grid.minY()][newX] = '[';
+                        newArray[y - grid.minY()][newX + 1] = ']';
+                    }
+                    case '@' -> {
+                        newArray[y - grid.minY()][newX] = '@';
+                        newArray[y - grid.minY()][newX + 1] = '.';
+                    }
+                    default -> {
+                        // Leave unsupported cells empty.
+                    }
                 }
             }
         }
@@ -261,7 +264,7 @@ public class WarehouseScaled {
         var list = ResourceLines.list(fileName);
         var inputData = prepareInputData(list);
         Grid grid = new Grid(GridUtils.of(inputData.grid()));
-        Grid grid2 = walk(grid, inputData.commands());
+        Grid grid2 = walk(grid, inputData.commands().toCharArray());
         return countScore(grid2);
     }
 
@@ -270,7 +273,7 @@ public class WarehouseScaled {
         var inputData = prepareInputData(list);
         Grid grid = new Grid(GridUtils.of(inputData.grid()));
         Grid grid2 = expandGrid(grid);
-        Grid grid3 = walk(grid2, inputData.commands());
+        Grid grid3 = walk(grid2, inputData.commands().toCharArray());
         return  countScore(grid3);
     }
 }

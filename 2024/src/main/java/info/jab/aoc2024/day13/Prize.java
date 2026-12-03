@@ -1,8 +1,16 @@
 package info.jab.aoc2024.day13;
 
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
 record Prize(long x, long y) {
+    private static final Pattern PRIZE_PATTERN = Pattern.compile("Prize: X=(\\d+), Y=(\\d+)");
+
     public static Prize of(String in) {
-        String[] parts = in.split("Prize: X=|, Y=");
-        return new Prize(Long.parseLong(parts[1].trim()), Long.parseLong(parts[2].trim()));
+        Matcher matcher = PRIZE_PATTERN.matcher(in);
+        if (!matcher.matches()) {
+            throw new IllegalArgumentException("Invalid prize: " + in);
+        }
+        return new Prize(Long.parseLong(matcher.group(1)), Long.parseLong(matcher.group(2)));
     }
 }

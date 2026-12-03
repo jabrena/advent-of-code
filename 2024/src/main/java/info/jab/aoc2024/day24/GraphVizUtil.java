@@ -3,7 +3,6 @@ package info.jab.aoc2024.day24;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.Arrays;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -14,38 +13,15 @@ import com.putoet.resources.ResourceLines;
 // Idea to generate GraphViz graph to see the bad elements manually for Part 2
 class GraphVizUtil {
 
-    private record InputData(String[] initialValues, String[] gates) {
-        @Override
-        public boolean equals(Object obj) {
-            if (this == obj) return true;
-            if (obj == null || getClass() != obj.getClass()) return false;
-            InputData inputData = (InputData) obj;
-            return Arrays.equals(initialValues, inputData.initialValues) &&
-                   Arrays.equals(gates, inputData.gates);
-        }
-
-        @Override
-        public int hashCode() {
-            int result = Arrays.hashCode(initialValues);
-            result = 31 * result + Arrays.hashCode(gates);
-            return result;
-        }
-
-        @Override
-        public String toString() {
-            return "InputData{" +
-                   "initialValues=" + Arrays.toString(initialValues) +
-                   ", gates=" + Arrays.toString(gates) +
-                   '}';
-        }
+    private record InputData(List<String> initialValues, List<String> gates) {
     }
 
     private static InputData getInputData(String fileName) {
         var list = ResourceLines.list(fileName);
 
         int separatorIndex = list.indexOf(""); // Find the blank line
-        String[] initialValues = list.subList(0, separatorIndex).toArray(new String[0]); // Lines before blank
-        String[] gates = list.subList(separatorIndex + 1, list.size()).toArray(new String[0]); // Lines after blank
+        List<String> initialValues = list.subList(0, separatorIndex); // Lines before blank
+        List<String> gates = list.subList(separatorIndex + 1, list.size()); // Lines after blank
         return new InputData(initialValues, gates);
     }
 
@@ -74,7 +50,7 @@ class GraphVizUtil {
 
     public static void generate(String fileName) {
         InputData inputData = getInputData(fileName);
-        List<Instruction> instructions = parseInstructions(Arrays.asList(inputData.gates));
+        List<Instruction> instructions = parseInstructions(inputData.gates);
 
         var output = new StringBuilder();
         output.append("digraph {\n");

@@ -1,11 +1,13 @@
 package info.jab.aoc2015.day9;
 
+import com.google.common.base.Splitter;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.regex.Pattern;
 
 import org.apache.commons.lang3.tuple.Pair;
 
@@ -15,23 +17,25 @@ import info.jab.aoc.Solver;
 
 public class RouteOptimizer implements Solver<Integer> {
 
+    private static final Splitter ROUTE_SPLITTER = Splitter.on(Pattern.compile(" to | = "));
+
     private record RouteInfo(String from, String to, int distance) {
-        public static RouteInfo parse(String line) {
+        private static RouteInfo parse(String line) {
             if (line == null || line.trim().isEmpty()) {
                 throw new IllegalArgumentException("Line cannot be null or empty");
             }
 
-            String[] parts = line.split(" to | = ");
-            if (parts.length != 3) {
+            List<String> parts = ROUTE_SPLITTER.splitToList(line);
+            if (parts.size() != 3) {
                 throw new IllegalArgumentException("Invalid line format: " + line);
             }
 
-            String from = parts[0].trim();
-            String to = parts[1].trim();
+            String from = parts.get(0).trim();
+            String to = parts.get(1).trim();
             int distance;
             
             try {
-                distance = Integer.parseInt(parts[2].trim());
+                distance = Integer.parseInt(parts.get(2).trim());
             } catch (NumberFormatException _) {
                 throw new IllegalArgumentException("Invalid distance in line: " + line);
             }
@@ -129,4 +133,4 @@ public class RouteOptimizer implements Solver<Integer> {
         Pair<String, Integer> longestRoute = findOptimalRoute(distances, false);
         return longestRoute.getRight();
     }
-} 
+}

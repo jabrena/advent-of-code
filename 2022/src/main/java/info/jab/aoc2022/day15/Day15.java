@@ -24,7 +24,7 @@ public class Day15 {
     }
 
     private record Point(int x, int y) {
-        public int dist(Point p2) {
+        private int dist(Point p2) {
             return Math.abs(x - p2.x) + Math.abs(y - p2.y);
         }
     }
@@ -111,7 +111,7 @@ public class Day15 {
             // Skip rows with no coverage
             if (ranges.isEmpty()) {
                 // No coverage means entire row is a gap
-                return (long) 0 * searchMax + y;
+                return 0L * searchMax + y;
             }
 
             // Optimize: Merge ranges per row (O(n log n) per row)

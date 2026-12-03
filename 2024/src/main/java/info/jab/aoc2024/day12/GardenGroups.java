@@ -17,7 +17,6 @@ import info.jab.aoc.Solver;
 public class GardenGroups implements Solver<Integer> {
 
     private record RegionPart1(int area, int perimeter) {}
-    private record RegionPart2(int area, int sides) {}
 
     private int calculateTotalPricePart1(char[][] garden) {
         int rows = garden.length;

@@ -18,13 +18,16 @@ class Day4 implements Day<Long> {
     // @formatter:off
 
     Function<String, Integer> getMatches = param -> {
-        String[] numbers = param.split(":")[1].split("\\|");
+        int colonIndex = param.indexOf(':');
+        int pipeIndex = param.indexOf('|', colonIndex + 1);
+        String winningNumbersText = param.substring(colonIndex + 1, pipeIndex);
+        String drawnNumbersText = param.substring(pipeIndex + 1);
 
-        List<String> winningNumbers = Arrays.stream(numbers[0].split(" "))
+        List<String> winningNumbers = Arrays.stream(winningNumbersText.split(" "))
             .filter(c -> !c.isBlank() && !c.equals(" "))
             .toList();
 
-        return Arrays.stream(numbers[1].split(" "))
+        return Arrays.stream(drawnNumbersText.split(" "))
             .filter(winningNumbers::contains)
             .mapToInt(s -> 1)
             .sum();

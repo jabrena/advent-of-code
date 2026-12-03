@@ -13,11 +13,11 @@ class HistorianHysteria implements Solver<Integer> {
 
     Function<String, List<String>> loadFle = ResourceLines::list;
 
-    private record ListSplitted(List<Integer> listLeft, List<Integer> listRight) {}
+    record ListSplitted(List<Integer> listLeft, List<Integer> listRight) {}
 
     Function<List<String>, ListSplitted> splitInto2Lists = param -> {
-        var list1 = param.stream().map(line -> Integer.parseInt(SEPARATOR_PATTERN.split(line)[0])).sorted().toList();
-        var list2 = param.stream().map(line -> Integer.parseInt(SEPARATOR_PATTERN.split(line)[1])).sorted().toList();
+        var list1 = param.stream().map(line -> Integer.parseInt(SEPARATOR_PATTERN.split(line, 2)[0])).sorted().toList();
+        var list2 = param.stream().map(line -> Integer.parseInt(SEPARATOR_PATTERN.split(line, 2)[1])).sorted().toList();
         return new ListSplitted(list1, list2);
     };
 
@@ -37,7 +37,7 @@ class HistorianHysteria implements Solver<Integer> {
                 () -> new ListSplitted(new ArrayList<>(), new ArrayList<>()),
                 // Accumulator: Split lines and add to respective lists
                 (ListSplitted accumulator, String line) -> {
-                    String[] parts = SEPARATOR_PATTERN.split(line);
+                    String[] parts = SEPARATOR_PATTERN.split(line, 2);
                     accumulator.listLeft().add(Integer.parseInt(parts[0]));
                     accumulator.listRight().add(Integer.parseInt(parts[1]));
                 },

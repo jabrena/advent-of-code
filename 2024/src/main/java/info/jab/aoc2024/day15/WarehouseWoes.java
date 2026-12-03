@@ -54,7 +54,8 @@ public class WarehouseWoes {
         printWarehouse(warehouse);
 
         // Process each move
-        for (char move : moves.toCharArray()) {
+        for (int i = 0; i < moves.length(); i++) {
+            char move = moves.charAt(i);
             int[] dir = directions.get(move);
             int newRobotRow = robotRow + dir[0];
             int newRobotCol = robotCol + dir[1];

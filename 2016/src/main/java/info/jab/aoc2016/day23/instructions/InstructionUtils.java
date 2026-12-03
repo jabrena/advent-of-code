@@ -1,6 +1,8 @@
 package info.jab.aoc2016.day23.instructions;
 
+import com.google.common.base.Splitter;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -10,6 +12,8 @@ import java.util.Optional;
  * Follows FP principles: immutable transformations, no side effects
  */
 final class InstructionUtils {
+
+    private static final Splitter INSTRUCTION_SPLITTER = Splitter.on(' ');
 
     private InstructionUtils() {
         // Utility class - prevent instantiation
@@ -59,20 +63,20 @@ final class InstructionUtils {
      * Pure function: deterministic transformation
      */
     static String toggleInstruction(String instruction) {
-        String[] parts = instruction.split(" ");
-        Optional<Instruction> inst = Instruction.from(parts[0]);
+        List<String> parts = INSTRUCTION_SPLITTER.splitToList(instruction);
+        Optional<Instruction> inst = Instruction.from(parts.get(0));
 
-        return switch (parts.length) {
+        return switch (parts.size()) {
             case 2 -> inst.map(i -> switch (i) {
-                        case Increment _ -> "dec " + parts[1];
-                        default -> "inc " + parts[1];
+                        case Increment _ -> "dec " + parts.get(1);
+                        default -> "inc " + parts.get(1);
                     })
-                    .orElse("inc " + parts[1]);
+                    .orElse("inc " + parts.get(1));
             case 3 -> inst.map(i -> switch (i) {
-                        case JumpNotZero _ -> "cpy " + parts[1] + " " + parts[2];
-                        default -> "jnz " + parts[1] + " " + parts[2];
+                        case JumpNotZero _ -> "cpy " + parts.get(1) + " " + parts.get(2);
+                        default -> "jnz " + parts.get(1) + " " + parts.get(2);
                     })
-                    .orElse("jnz " + parts[1] + " " + parts[2]);
+                    .orElse("jnz " + parts.get(1) + " " + parts.get(2));
             default -> instruction;
         };
     }

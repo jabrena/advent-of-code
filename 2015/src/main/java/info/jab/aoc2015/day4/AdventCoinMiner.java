@@ -5,6 +5,7 @@ import info.jab.aoc.Solver;
 
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.nio.charset.StandardCharsets;
 import java.util.HexFormat;
 import java.util.stream.IntStream;
 
@@ -49,7 +50,7 @@ public class AdventCoinMiner implements Solver<Integer> {
             MessageDigest md = MessageDigest.getInstance("MD5");
             
             String input = secretKey + number;
-            md.update(input.getBytes());
+            md.update(input.getBytes(StandardCharsets.UTF_8));
             String hash = HexFormat.of().formatHex(md.digest());
             return hash.startsWith(prefix);
         } catch (NoSuchAlgorithmException e) {

@@ -1,5 +1,6 @@
 package info.jab.aoc2015.day15;
 
+import com.google.common.base.Splitter;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -7,6 +8,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 import java.util.List;
 
 class Day15Test {
+
+    private static final Splitter INGREDIENT_SPLITTER = Splitter.on(": ");
+    private static final Splitter PROPERTY_SPLITTER = Splitter.on(", ");
+    private static final Splitter VALUE_SPLITTER = Splitter.on(' ');
 
     private Day15 solution;
 
@@ -177,15 +182,15 @@ class Day15Test {
     }
 
     private Ingredient parseIngredientLine(String line) {
-        String[] parts = line.split(": ");
-        String name = parts[0];
-        String[] properties = parts[1].split(", ");
+        List<String> parts = INGREDIENT_SPLITTER.splitToList(line);
+        String name = parts.get(0);
+        List<String> properties = PROPERTY_SPLITTER.splitToList(parts.get(1));
 
-        int capacity = Integer.parseInt(properties[0].split(" ")[1]);
-        int durability = Integer.parseInt(properties[1].split(" ")[1]);
-        int flavor = Integer.parseInt(properties[2].split(" ")[1]);
-        int texture = Integer.parseInt(properties[3].split(" ")[1]);
-        int calories = Integer.parseInt(properties[4].split(" ")[1]);
+        int capacity = Integer.parseInt(VALUE_SPLITTER.splitToList(properties.get(0)).get(1));
+        int durability = Integer.parseInt(VALUE_SPLITTER.splitToList(properties.get(1)).get(1));
+        int flavor = Integer.parseInt(VALUE_SPLITTER.splitToList(properties.get(2)).get(1));
+        int texture = Integer.parseInt(VALUE_SPLITTER.splitToList(properties.get(3)).get(1));
+        int calories = Integer.parseInt(VALUE_SPLITTER.splitToList(properties.get(4)).get(1));
 
         return new Ingredient(name, capacity, durability, flavor, texture, calories);
     }

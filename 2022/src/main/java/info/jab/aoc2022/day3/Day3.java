@@ -51,8 +51,8 @@ public class Day3 implements Day<Long> {
         return ResourceLines
             .list("/" + fileName)
             .stream()
-            .map(splitInTheMiddle::apply)
-            .map(find::apply)
+            .map(splitInTheMiddle)
+            .map(find)
             .mapToLong(getPriority::applyAsInt)
             .reduce(0, Long::sum);
     }
@@ -82,7 +82,7 @@ public class Day3 implements Day<Long> {
 
         // @formatter:off
         return groupBy3.apply(fileName).stream()
-                .map(find::apply)
+                .map(find)
                 .mapToLong(getPriority::applyAsInt)
                 .reduce(0, Long::sum);
         // @formatter:on

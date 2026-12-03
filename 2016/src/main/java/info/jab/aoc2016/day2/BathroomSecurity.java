@@ -67,25 +67,20 @@ public class BathroomSecurity implements Solver<String>{
         int col = 1;
         
         for (String line : lines) {
-            for (char move : line.toCharArray()) {
-                int newRow = row;
-                int newCol = col;
-                
-                switch (move) {
-                    case 'U': newRow--; break;
-                    case 'D': newRow++; break;
-                    case 'L': newCol--; break;
-                    case 'R': newCol++; break;
-                    default: {
-                        // Ignore unknown moves
-                        break;
-                    }
-                }
+            for (int i = 0; i < line.length(); i++) {
+                char move = line.charAt(i);
+                Position next = switch (move) {
+                    case 'U' -> new Position(row - 1, col);
+                    case 'D' -> new Position(row + 1, col);
+                    case 'L' -> new Position(row, col - 1);
+                    case 'R' -> new Position(row, col + 1);
+                    default -> new Position(row, col);
+                };
                 
                 // Only move if valid position
-                if (isValidPosition(newRow, newCol)) {
-                    row = newRow;
-                    col = newCol;
+                if (isValidPosition(next.row(), next.col())) {
+                    row = next.row();
+                    col = next.col();
                 }
             }
             
@@ -103,7 +98,8 @@ public class BathroomSecurity implements Solver<String>{
         Position current = new Position(2, 0); // Start at '5'
         
         for (String line : lines) {
-            for (char move : line.toCharArray()) {
+            for (int i = 0; i < line.length(); i++) {
+                char move = line.charAt(i);
                 Position next = current.move(move);
                 if (KEYPAD_PART2.containsKey(next)) {
                     current = next;

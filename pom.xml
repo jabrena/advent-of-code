@@ -54,6 +54,8 @@
         <!-- Maven plugin versions -->
         <maven-plugin-enforcer.version>3.6.2</maven-plugin-enforcer.version>
         <maven-plugin-compiler.version>3.14.1</maven-plugin-compiler.version>
+        <error-prone.version>2.53.0</error-prone.version>
+        <error-prone-annotations.version>2.41.0</error-prone-annotations.version>
         <maven-plugin-clean.version>3.5.0</maven-plugin-clean.version>
         <maven-plugin-surefire.version>3.6.1</maven-plugin-surefire.version>
         <maven-plugin-surefire-report.version>3.5.4</maven-plugin-surefire-report.version>
@@ -70,6 +72,7 @@
 
         <!-- Quality thresholds -->
         <coverage.level>5</coverage.level>
+        <compiler.failOnWarning>true</compiler.failOnWarning>
 
     </properties>
 
@@ -420,10 +423,22 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>${maven-plugin-compiler.version}</version>
                 <configuration>
-                    <compilerArgument>-Xlint:all</compilerArgument><!-- -Werror -->
-                    <compilerArgument>--enable-preview</compilerArgument>
+                    <showWarnings>true</showWarnings>
+                    <failOnWarning>${compiler.failOnWarning}</failOnWarning>
+                    <compilerArgs>
+                        <arg>-Xlint:all,-processing</arg>
+                        <arg>--enable-preview</arg>
+                        <arg>-XDcompilePolicy=simple</arg>
+                        <arg>--should-stop=ifError=FLOW</arg>
+                        <arg>-Xplugin:ErrorProne -XepAllErrorsAsWarnings -Xep:ThreadPriorityCheck:OFF</arg>
+                    </compilerArgs>
                     <release>${java.version}</release>
                     <annotationProcessorPaths>
+                        <path>
+                            <groupId>com.google.errorprone</groupId>
+                            <artifactId>error_prone_core</artifactId>
+                            <version>${error-prone.version}</version>
+                        </path>
                         <path>
                             <groupId>org.openjdk.jmh</groupId>
                             <artifactId>jmh-generator-annprocess</artifactId>

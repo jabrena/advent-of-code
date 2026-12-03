@@ -35,7 +35,8 @@ public class BathroomSecurity3 implements Solver<String>{
 
     private KeypadState processLine(Grid grid, String line, KeypadState state) {
         KeypadDirection current = state.current();
-        for (char move : line.toCharArray()) {
+        for (int i = 0; i < line.length(); i++) {
+            char move = line.charAt(i);
             KeypadDirection next = current.move(move);
             if (isValidPosition(next.point(), grid)) {
                 current = next;

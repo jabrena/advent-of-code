@@ -142,10 +142,9 @@ public class Day4 implements Solver<Integer> {
     
     private int extractMinute(String timestamp) {
         // timestamp format: "1518-11-01 00:05"
-        String[] parts = timestamp.split(" ");
-        String timePart = parts[1];
-        String[] timeParts = timePart.split(":");
-        return Integer.parseInt(timeParts[1]);
+        int spaceIndex = timestamp.indexOf(' ');
+        int colonIndex = timestamp.indexOf(':', spaceIndex + 1);
+        return Integer.parseInt(timestamp.substring(colonIndex + 1));
     }
     
     private static class LogEntry {

@@ -1,5 +1,6 @@
 package info.jab.aoc2017.day11;
 
+import com.google.common.base.Splitter;
 import info.jab.aoc.Day;
 import com.putoet.resources.ResourceLines;
 
@@ -8,7 +9,7 @@ public class Day11 implements Day<Integer> {
     @Override
     public Integer getPart1Result(String fileName) {
         String input = ResourceLines.line(fileName).trim();
-        String[] directions = input.split(",");
+        Iterable<String> directions = Splitter.on(',').split(input);
         
         // Use cube coordinates for hex grid
         int x = 0, y = 0, z = 0;
@@ -31,7 +32,7 @@ public class Day11 implements Day<Integer> {
     @Override
     public Integer getPart2Result(String fileName) {
         String input = ResourceLines.line(fileName).trim();
-        String[] directions = input.split(",");
+        Iterable<String> directions = Splitter.on(',').split(input);
         
         // Use cube coordinates for hex grid
         int x = 0, y = 0, z = 0;

@@ -25,7 +25,7 @@ class FrequencyDevice3 implements Solver<Integer> {
     }
 
     private record Tuple(Operation operation, int value) {
-        public static Tuple from(String change) {
+        private static Tuple from(String change) {
             if (change == null || change.isEmpty())
                 throw new IllegalArgumentException("Change cannot be null or empty");
                 
@@ -40,6 +40,7 @@ class FrequencyDevice3 implements Solver<Integer> {
         return tuple.operation() == Operation.PLUS ? tuple.value() : -tuple.value();
     }
 
+    @Override
     public Integer solvePartOne(String fileName) {
         var input = ResourceLines.list(fileName);
         return input.stream()
@@ -48,19 +49,6 @@ class FrequencyDevice3 implements Solver<Integer> {
                    .reduce(0, Integer::sum);
     }
     
-    private record State(Set<Integer> frequencies, int currentFrequency) {
-        public State next(int change) {
-            int newFrequency = currentFrequency + change;
-            Set<Integer> newFrequencies = new HashSet<>(frequencies);
-            newFrequencies.add(newFrequency);
-            return new State(newFrequencies, newFrequency);
-        }
-        
-        public boolean isDuplicate(int newFrequency) {
-            return frequencies.contains(newFrequency);
-        }
-    }
-
     //TODO Improve the functional approach without mutability
     private int findFirstDuplicate(List<String> changes) {
         Set<Integer> frequencies = new HashSet<>();

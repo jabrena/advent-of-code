@@ -1,5 +1,6 @@
 package info.jab.aoc2016.day20;
 
+import com.google.common.base.Splitter;
 import com.putoet.resources.ResourceLines;
 import info.jab.aoc.Solver;
 
@@ -13,6 +14,8 @@ import java.util.List;
  */
 public final class FirewallRules implements Solver<Long> {
 
+    private static final Splitter RANGE_SPLITTER = Splitter.on('-');
+
     @Override
     public Long solvePartOne(final String fileName) {
         var lines = ResourceLines.list(fileName);
@@ -23,9 +26,9 @@ public final class FirewallRules implements Solver<Long> {
             if (line.trim().isEmpty()) {
                 continue;
             }
-            String[] parts = line.split("-");
-            long start = Long.parseLong(parts[0]);
-            long end = Long.parseLong(parts[1]);
+            List<String> parts = RANGE_SPLITTER.splitToList(line);
+            long start = Long.parseLong(parts.get(0));
+            long end = Long.parseLong(parts.get(1));
             ranges.add(new Range(start, end));
         }
         
@@ -67,9 +70,9 @@ public final class FirewallRules implements Solver<Long> {
             if (line.trim().isEmpty()) {
                 continue;
             }
-            String[] parts = line.split("-");
-            long start = Long.parseLong(parts[0]);
-            long end = Long.parseLong(parts[1]);
+            List<String> parts = RANGE_SPLITTER.splitToList(line);
+            long start = Long.parseLong(parts.get(0));
+            long end = Long.parseLong(parts.get(1));
             ranges.add(new Range(start, end));
         }
         

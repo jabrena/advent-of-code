@@ -14,7 +14,7 @@ public class Day1 implements Day<Integer> {
         var digits = ResourceLines.line(fileName);
         return IntStream.range(0, digits.length())
             .filter(i -> digits.charAt(i) == digits.charAt((i + 1) % digits.length()))
-            .map(i -> Character.getNumericValue(digits.charAt(i)))
+            .map(i -> Character.digit(digits.charAt(i), 10))
             .sum();
     }
 
@@ -24,7 +24,7 @@ public class Day1 implements Day<Integer> {
         int halfLength = digits.length() / 2;
         return IntStream.range(0, digits.length())
             .filter(i -> digits.charAt(i) == digits.charAt((i + halfLength) % digits.length()))
-            .map(i -> Character.getNumericValue(digits.charAt(i)))
+            .map(i -> Character.digit(digits.charAt(i), 10))
             .sum();
     }
 }

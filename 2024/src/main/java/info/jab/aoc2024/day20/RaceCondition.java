@@ -91,9 +91,10 @@ public final class RaceCondition {
      * @return An integer array representing the position coordinates.
      */
     private int[] fromKeys(final String keys) {
+        int separator = keys.indexOf('_');
         return new int[]{
-                Integer.parseInt(keys.split("_")[0]),
-                Integer.parseInt(keys.split("_")[1])
+                Integer.parseInt(keys.substring(0, separator)),
+                Integer.parseInt(keys.substring(separator + 1))
         };
     }
 

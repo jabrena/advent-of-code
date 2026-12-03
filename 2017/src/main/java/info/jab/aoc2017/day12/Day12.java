@@ -1,5 +1,6 @@
 package info.jab.aoc2017.day12;
 
+import com.google.common.base.Splitter;
 import com.putoet.resources.ResourceLines;
 import info.jab.aoc.Day;
 import java.util.ArrayDeque;
@@ -76,9 +77,9 @@ public class Day12 implements Day<Integer> {
             if (line.trim().isEmpty()) {
                 continue;
             }
-            String[] parts = line.split(" <-> ");
-            int nodeId = Integer.parseInt(parts[0].trim());
-            String[] connectedNodes = parts[1].split(", ");
+            List<String> parts = Splitter.on(" <-> ").splitToList(line);
+            int nodeId = Integer.parseInt(parts.get(0).trim());
+            Iterable<String> connectedNodes = Splitter.on(", ").split(parts.get(1));
             
             graph.putIfAbsent(nodeId, new ArrayList<>());
             for (String connected : connectedNodes) {

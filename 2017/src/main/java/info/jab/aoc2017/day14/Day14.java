@@ -20,7 +20,8 @@ public class Day14 implements Day<Integer> {
             String hashInput = key + "-" + row;
             String hash = knotHash(hashInput);
             // Convert hex to binary and count '1' bits
-            for (char hexChar : hash.toCharArray()) {
+            for (int i = 0; i < hash.length(); i++) {
+                char hexChar = hash.charAt(i);
                 int value = Character.digit(hexChar, 16);
                 usedCount += Integer.bitCount(value);
             }
@@ -81,7 +82,8 @@ public class Day14 implements Day<Integer> {
             String hash = knotHash(hashInput);
             
             int col = 0;
-            for (char hexChar : hash.toCharArray()) {
+            for (int i = 0; i < hash.length(); i++) {
+                char hexChar = hash.charAt(i);
                 int value = Character.digit(hexChar, 16);
                 // Convert to binary (4 bits per hex digit)
                 for (int bit = 3; bit >= 0; bit--) {
@@ -96,8 +98,8 @@ public class Day14 implements Day<Integer> {
 
     private String knotHash(String input) {
         List<Integer> lengths = new ArrayList<>();
-        for (char c : input.toCharArray()) {
-            lengths.add((int) c);
+        for (int i = 0; i < input.length(); i++) {
+            lengths.add((int) input.charAt(i));
         }
         // Add standard suffix
         lengths.add(17);

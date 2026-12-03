@@ -38,7 +38,8 @@ public final class SecurityThroughObscurity implements Solver<Integer> {
     public String decryptRoomName(final String encryptedName, final int sectorId) {
         StringBuilder decrypted = new StringBuilder();
         
-        for (char c : encryptedName.toCharArray()) {
+        for (int i = 0; i < encryptedName.length(); i++) {
+            char c = encryptedName.charAt(i);
             if (c == '-') {
                 decrypted.append(' ');
             } else {

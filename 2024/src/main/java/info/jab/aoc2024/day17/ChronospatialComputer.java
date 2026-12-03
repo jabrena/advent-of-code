@@ -23,17 +23,21 @@ public class ChronospatialComputer {
                                    .toList();
 
         // Parse registers
-        int a = Integer.parseInt(lines.get(0).split(": ")[1]);
-        int b = Integer.parseInt(lines.get(1).split(": ")[1]);
-        int c = Integer.parseInt(lines.get(2).split(": ")[1]);
+        int a = Integer.parseInt(valueAfterLabel(lines.get(0)));
+        int b = Integer.parseInt(valueAfterLabel(lines.get(1)));
+        int c = Integer.parseInt(valueAfterLabel(lines.get(2)));
 
         // Parse program
-        String programLine = lines.get(3).split(": ")[1];
+        String programLine = valueAfterLabel(lines.get(3));
         List<Integer> opcodes = Arrays.stream(programLine.split(","))
                                       .map(Integer::parseInt)
                                       .toList();
 
         return new ChronospatialComputer(a, b, c, opcodes);
+    }
+
+    private static String valueAfterLabel(String line) {
+        return line.substring(line.indexOf(": ") + 2);
     }
 
     public ChronospatialComputer(int a, int b, int c, List<Integer> opcodes) {

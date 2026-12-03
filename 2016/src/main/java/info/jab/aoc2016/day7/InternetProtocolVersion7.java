@@ -158,7 +158,7 @@ public final class InternetProtocolVersion7 implements Solver<Integer> {
     @Override
     public Integer solvePartOne(final String fileName) {
         var lines = ResourceLines.list(fileName);
-        return (int) lines.stream()
+        return lines.stream()
                 .mapToInt(ip -> supportsTLS(ip) ? 1 : 0)
                 .sum();
     }
@@ -166,7 +166,7 @@ public final class InternetProtocolVersion7 implements Solver<Integer> {
     @Override
     public Integer solvePartTwo(final String fileName) {
         var lines = ResourceLines.list(fileName);
-        return (int) lines.stream()
+        return lines.stream()
                 .mapToInt(ip -> supportsSSL(ip) ? 1 : 0)
                 .sum();
     }

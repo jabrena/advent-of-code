@@ -3,6 +3,7 @@ package info.jab.aoc2024.day9;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeSet;
 
 import com.putoet.resources.ResourceLines;
@@ -35,7 +36,7 @@ public class DiskCompactor implements Solver<Long> {
     private int[] parseInput(String input) {
         int[] parts = new int[input.length()];
         for (int i = 0; i < input.length(); i++) {
-            parts[i] = Character.getNumericValue(input.charAt(i));
+            parts[i] = Character.digit(input.charAt(i), 10);
         }
         return parts;
     }
@@ -113,7 +114,7 @@ public class DiskCompactor implements Solver<Long> {
         populateFileAndGapMaps(parts, cumulativePositions, starting, gapsById);
 
         // Use TreeSet sorted by position for efficient gap management
-        TreeSet<GapInfo> gapSet = createGapSet(gapsById);
+        Set<GapInfo> gapSet = createGapSet(gapsById);
 
         reassignFilesToGaps(parts, starting, gapsById, gapSet);
 
@@ -140,7 +141,7 @@ public class DiskCompactor implements Solver<Long> {
         }
     }
 
-    private TreeSet<GapInfo> createGapSet(Map<Integer, GapInfo> gaps) {
+    private Set<GapInfo> createGapSet(Map<Integer, GapInfo> gaps) {
         Comparator<GapInfo> gapComparator = Comparator.comparingInt(GapInfo::position)
                 .thenComparingInt(GapInfo::gapId);
         TreeSet<GapInfo> gapSet = new TreeSet<>(gapComparator);
@@ -149,7 +150,7 @@ public class DiskCompactor implements Solver<Long> {
     }
 
     private void reassignFilesToGaps(int[] parts, Map<Integer, int[]> starting,
-                                     Map<Integer, GapInfo> gapsById, TreeSet<GapInfo> gapSet) {
+                                     Map<Integer, GapInfo> gapsById, Set<GapInfo> gapSet) {
         // Process files from highest ID to lowest
         int maxFileId = parts.length / 2;
         for (int fileId = maxFileId; fileId >= 0; fileId--) {
@@ -168,11 +169,11 @@ public class DiskCompactor implements Solver<Long> {
     }
 
     /**
-     * Finds first fitting gap in TreeSet sorted by position.
-     * Since TreeSet is sorted by position, first matching gap has smallest position.
+     * Finds first fitting gap in the set sorted by position.
+     * Since the set is sorted by position, first matching gap has smallest position.
      * Time complexity: O(n) in worst case, but early termination helps
      */
-    private GapInfo findFirstFittingGap(TreeSet<GapInfo> gapSet, int fileId, int fileSize) {
+    private GapInfo findFirstFittingGap(Set<GapInfo> gapSet, int fileId, int fileSize) {
         for (GapInfo gap : gapSet) {
             if (gap.gapId() < fileId && gap.size() >= fileSize) {
                 return gap;
@@ -190,7 +191,7 @@ public class DiskCompactor implements Solver<Long> {
      * Updates gap data structures after placing a file in a gap.
      * Removes the gap and adds remaining gap if any.
      */
-    private void updateGapSet(Map<Integer, GapInfo> gapsById, TreeSet<GapInfo> gapSet,
+    private void updateGapSet(Map<Integer, GapInfo> gapsById, Set<GapInfo> gapSet,
                                GapInfo fittingGap, int fileSize) {
         gapSet.remove(fittingGap);
         if (fittingGap.size() > fileSize) {

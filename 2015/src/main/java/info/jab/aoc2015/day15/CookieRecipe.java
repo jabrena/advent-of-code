@@ -1,5 +1,6 @@
 package info.jab.aoc2015.day15;
 
+import com.google.common.base.Splitter;
 import com.putoet.resources.ResourceLines;
 import info.jab.aoc.Solver;
 import info.jab.aoc.Trampoline;
@@ -16,6 +17,10 @@ import java.util.stream.Stream;
  * - Immutable data structures
  */
 public final class CookieRecipe implements Solver<Long> {
+
+    private static final Splitter INGREDIENT_SPLITTER = Splitter.on(": ");
+    private static final Splitter PROPERTY_SPLITTER = Splitter.on(", ");
+    private static final Splitter VALUE_SPLITTER = Splitter.on(' ');
 
     private static final int TOTAL_TEASPOONS = 100;
     private static final int TARGET_CALORIES = 500;
@@ -47,17 +52,17 @@ public final class CookieRecipe implements Solver<Long> {
      */
     private Ingredient parseIngredient(final String line) {
         // Parse line like: "Sugar: capacity 3, durability 0, flavor 0, texture -3, calories 2"
-        final String[] parts = line.split(": ");
-        final String name = parts[0];
-        final String[] properties = parts[1].split(", ");
+        final List<String> parts = INGREDIENT_SPLITTER.splitToList(line);
+        final String name = parts.get(0);
+        final List<String> properties = PROPERTY_SPLITTER.splitToList(parts.get(1));
         
         return new Ingredient(
                 name,
-                Integer.parseInt(properties[0].split(" ")[1]),
-                Integer.parseInt(properties[1].split(" ")[1]),
-                Integer.parseInt(properties[2].split(" ")[1]),
-                Integer.parseInt(properties[3].split(" ")[1]),
-                Integer.parseInt(properties[4].split(" ")[1])
+                Integer.parseInt(VALUE_SPLITTER.splitToList(properties.get(0)).get(1)),
+                Integer.parseInt(VALUE_SPLITTER.splitToList(properties.get(1)).get(1)),
+                Integer.parseInt(VALUE_SPLITTER.splitToList(properties.get(2)).get(1)),
+                Integer.parseInt(VALUE_SPLITTER.splitToList(properties.get(3)).get(1)),
+                Integer.parseInt(VALUE_SPLITTER.splitToList(properties.get(4)).get(1))
         );
     }
     

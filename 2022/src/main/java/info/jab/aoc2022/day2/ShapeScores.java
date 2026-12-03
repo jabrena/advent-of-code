@@ -5,7 +5,7 @@ enum ShapeScores {
     TWO(2),
     THREE(3);
 
-    private int value;
+    private final int value;
 
     ShapeScores(int value) {
         this.value = value;

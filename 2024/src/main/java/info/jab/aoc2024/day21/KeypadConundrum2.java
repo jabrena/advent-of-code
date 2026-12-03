@@ -83,7 +83,8 @@ class KeypadConundrum2 {
         directionCodes.add("");
         char start = KEY_PAD_A;
 
-        for (char end : code.toCharArray()) {
+        for (int i = 0; i < code.length(); i++) {
+            char end = code.charAt(i);
 
             // Calculate shortest paths for each segment of the code.
             List<String> newDirectionCodes = new ArrayList<>();
@@ -191,7 +192,7 @@ class KeypadConundrum2 {
      * Solves part one of the puzzle: computes the sum of complexities for all input codes
      * with two directional keypads.
      *
-     * @param input The list of codes to type on the numeric keypad.
+     * @param lines The list of codes to type on the numeric keypad.
      * @return The sum of complexities for all codes.
      */
     long partOne(List<String> lines) {
@@ -204,7 +205,7 @@ class KeypadConundrum2 {
      * Solves part two of the puzzle: computes the sum of complexities for all input codes
      * with 25 directional keypads.
      *
-     * @param input The list of codes to type on the numeric keypad.
+     * @param lines The list of codes to type on the numeric keypad.
      * @return The sum of complexities for all codes.
      */
     long partTwo(List<String> lines) {

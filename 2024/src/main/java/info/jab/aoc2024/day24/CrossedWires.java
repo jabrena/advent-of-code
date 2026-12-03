@@ -34,8 +34,8 @@ public class CrossedWires {
 
         // Parse initial values
         for (String line : initialValues) {
-            String[] parts = line.split(": ");
-            wireValues.put(parts[0], Integer.parseInt(parts[1]));
+            int separatorIndex = line.indexOf(": ");
+            wireValues.put(line.substring(0, separatorIndex), Integer.parseInt(line.substring(separatorIndex + 2)));
         }
 
         // Parse and process gates until all are resolved
@@ -85,22 +85,12 @@ public class CrossedWires {
             if (wireValues.containsKey(input1) && wireValues.containsKey(input2)) {
                 int value1 = wireValues.get(input1);
                 int value2 = wireValues.get(input2);
-                int result = 0;
-
-                switch (operation) {
-                    case "AND":
-                        result = value1 & value2;
-                        break;
-                    case "OR":
-                        result = value1 | value2;
-                        break;
-                    case "XOR":
-                        result = value1 ^ value2;
-                        break;
-                    default:
-                        // Unknown operation, cannot process gate
-                        return false;
-                }
+                int result = switch (operation) {
+                    case "AND" -> value1 & value2;
+                    case "OR" -> value1 | value2;
+                    case "XOR" -> value1 ^ value2;
+                    default -> throw new IllegalStateException("Unknown operation: " + operation);
+                };
 
                 wireValues.put(output, result);
                 return true;

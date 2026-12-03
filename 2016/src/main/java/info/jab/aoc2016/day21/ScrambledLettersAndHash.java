@@ -1,5 +1,6 @@
 package info.jab.aoc2016.day21;
 
+import com.google.common.base.Splitter;
 import com.putoet.resources.ResourceLines;
 import info.jab.aoc.Solver;
 
@@ -11,6 +12,12 @@ import java.util.List;
  * Performs string scrambling and unscrambling operations.
  */
 public final class ScrambledLettersAndHash implements Solver<String> {
+
+    private static final Splitter OPERATION_SPLITTER = Splitter.on(' ');
+
+    private static List<String> splitOperation(final String operation) {
+        return OPERATION_SPLITTER.splitToList(operation);
+    }
 
     @Override
     public String solvePartOne(final String fileName) {
@@ -30,17 +37,17 @@ public final class ScrambledLettersAndHash implements Solver<String> {
         for (String operation : operations) {
             if (operation.startsWith("swap position")) {
                 // swap position X with position Y
-                String[] parts = operation.split(" ");
-                int x = Integer.parseInt(parts[2]);
-                int y = Integer.parseInt(parts[5]);
+                List<String> parts = splitOperation(operation);
+                int x = Integer.parseInt(parts.get(2));
+                int y = Integer.parseInt(parts.get(5));
                 char temp = chars[x];
                 chars[x] = chars[y];
                 chars[y] = temp;
             } else if (operation.startsWith("swap letter")) {
                 // swap letter X with letter Y
-                String[] parts = operation.split(" ");
-                char x = parts[2].charAt(0);
-                char y = parts[5].charAt(0);
+                List<String> parts = splitOperation(operation);
+                char x = parts.get(2).charAt(0);
+                char y = parts.get(5).charAt(0);
                 for (int i = 0; i < chars.length; i++) {
                     if (chars[i] == x) {
                         chars[i] = y;
@@ -50,18 +57,18 @@ public final class ScrambledLettersAndHash implements Solver<String> {
                 }
             } else if (operation.startsWith("rotate left")) {
                 // rotate left X steps
-                String[] parts = operation.split(" ");
-                int steps = Integer.parseInt(parts[2]);
+                List<String> parts = splitOperation(operation);
+                int steps = Integer.parseInt(parts.get(2));
                 rotateLeft(chars, steps);
             } else if (operation.startsWith("rotate right")) {
                 // rotate right X steps
-                String[] parts = operation.split(" ");
-                int steps = Integer.parseInt(parts[2]);
+                List<String> parts = splitOperation(operation);
+                int steps = Integer.parseInt(parts.get(2));
                 rotateRight(chars, steps);
             } else if (operation.startsWith("rotate based on position")) {
                 // rotate based on position of letter X
-                String[] parts = operation.split(" ");
-                char letter = parts[6].charAt(0);
+                List<String> parts = splitOperation(operation);
+                char letter = parts.get(6).charAt(0);
                 int index = -1;
                 for (int i = 0; i < chars.length; i++) {
                     if (chars[i] == letter) {
@@ -76,15 +83,15 @@ public final class ScrambledLettersAndHash implements Solver<String> {
                 rotateRight(chars, rotations);
             } else if (operation.startsWith("reverse positions")) {
                 // reverse positions X through Y
-                String[] parts = operation.split(" ");
-                int x = Integer.parseInt(parts[2]);
-                int y = Integer.parseInt(parts[4]);
+                List<String> parts = splitOperation(operation);
+                int x = Integer.parseInt(parts.get(2));
+                int y = Integer.parseInt(parts.get(4));
                 reverse(chars, x, y);
             } else if (operation.startsWith("move position")) {
                 // move position X to position Y
-                String[] parts = operation.split(" ");
-                int x = Integer.parseInt(parts[2]);
-                int y = Integer.parseInt(parts[5]);
+                List<String> parts = splitOperation(operation);
+                int x = Integer.parseInt(parts.get(2));
+                int y = Integer.parseInt(parts.get(5));
                 move(chars, x, y);
             }
         }
@@ -165,18 +172,18 @@ public final class ScrambledLettersAndHash implements Solver<String> {
     }
 
     private void handleUnscrambleSwapPosition(final char[] chars, final String operation) {
-        String[] parts = operation.split(" ");
-        int x = Integer.parseInt(parts[2]);
-        int y = Integer.parseInt(parts[5]);
+        List<String> parts = splitOperation(operation);
+        int x = Integer.parseInt(parts.get(2));
+        int y = Integer.parseInt(parts.get(5));
         char temp = chars[x];
         chars[x] = chars[y];
         chars[y] = temp;
     }
 
     private void handleUnscrambleSwapLetter(final char[] chars, final String operation) {
-        String[] parts = operation.split(" ");
-        char x = parts[2].charAt(0);
-        char y = parts[5].charAt(0);
+        List<String> parts = splitOperation(operation);
+        char x = parts.get(2).charAt(0);
+        char y = parts.get(5).charAt(0);
         for (int j = 0; j < chars.length; j++) {
             if (chars[j] == x) {
                 chars[j] = y;
@@ -187,20 +194,20 @@ public final class ScrambledLettersAndHash implements Solver<String> {
     }
 
     private void handleUnscrambleRotateLeft(final char[] chars, final String operation) {
-        String[] parts = operation.split(" ");
-        int steps = Integer.parseInt(parts[2]);
+        List<String> parts = splitOperation(operation);
+        int steps = Integer.parseInt(parts.get(2));
         rotateRight(chars, steps);
     }
 
     private void handleUnscrambleRotateRight(final char[] chars, final String operation) {
-        String[] parts = operation.split(" ");
-        int steps = Integer.parseInt(parts[2]);
+        List<String> parts = splitOperation(operation);
+        int steps = Integer.parseInt(parts.get(2));
         rotateLeft(chars, steps);
     }
 
     private void handleUnscrambleRotateBasedOnPosition(final char[] chars, final String operation) {
-        String[] parts = operation.split(" ");
-        char letter = parts[6].charAt(0);
+        List<String> parts = splitOperation(operation);
+        char letter = parts.get(6).charAt(0);
         
         int currentIndex = findLetterIndex(chars, letter);
         if (currentIndex == -1) {
@@ -243,16 +250,16 @@ public final class ScrambledLettersAndHash implements Solver<String> {
     }
 
     private void handleUnscrambleReversePositions(final char[] chars, final String operation) {
-        String[] parts = operation.split(" ");
-        int x = Integer.parseInt(parts[2]);
-        int y = Integer.parseInt(parts[4]);
+        List<String> parts = splitOperation(operation);
+        int x = Integer.parseInt(parts.get(2));
+        int y = Integer.parseInt(parts.get(4));
         reverse(chars, x, y);
     }
 
     private void handleUnscrambleMovePosition(final char[] chars, final String operation) {
-        String[] parts = operation.split(" ");
-        int x = Integer.parseInt(parts[2]);
-        int y = Integer.parseInt(parts[5]);
+        List<String> parts = splitOperation(operation);
+        int x = Integer.parseInt(parts.get(2));
+        int y = Integer.parseInt(parts.get(5));
         move(chars, y, x);
     }
 }

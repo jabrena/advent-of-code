@@ -116,20 +116,22 @@ public class ProgramAlarm {
             ParserStates state = ParserStates.fromInt(positions.get(current));
 
             switch (state) {
-                case SUM:
+                case SUM -> {
                     positions.set(positions.get(current + 3),
                             positions.get(positions.get(current + 1)) + positions.get(positions.get(current + 2)));
                     current += 4;
-                    break;
-                case MULTIPLY:
+                }
+                case MULTIPLY -> {
                     positions.set(positions.get(current + 3),
                             positions.get(positions.get(current + 1)) * positions.get(positions.get(current + 2)));
                     current += 4;
-                    break;
-                case HALT:
+                }
+                case HALT -> {
                     return positions;
-                default:
+                }
+                default -> {
                     throw new AssertionError("Unknown opcode");
+                }
             }
         }
 

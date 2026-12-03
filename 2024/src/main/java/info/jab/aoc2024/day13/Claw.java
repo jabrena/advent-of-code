@@ -9,7 +9,7 @@ class Claw {
     Prize p;
 
     Claw(String in) {
-        String[] lines = in.split("\n");
+        String[] lines = in.lines().toArray(String[]::new);
         a = Button.of(lines[0]);
         b = Button.of(lines[1]);
         p = Prize.of(lines[2]);

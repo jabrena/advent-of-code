@@ -13,11 +13,15 @@ public class Day10 implements Day<String> {
 
         List<Integer> lengths = new ArrayList<>();
         if (!input.isBlank()) {
-            for (String token : input.split(",")) {
-                String trimmed = token.trim();
+            int tokenStart = 0;
+            while (tokenStart < input.length()) {
+                int separatorIndex = input.indexOf(',', tokenStart);
+                int tokenEnd = separatorIndex == -1 ? input.length() : separatorIndex;
+                String trimmed = input.substring(tokenStart, tokenEnd).trim();
                 if (!trimmed.isEmpty()) {
                     lengths.add(Integer.parseInt(trimmed));
                 }
+                tokenStart = tokenEnd + 1;
             }
         }
 
@@ -41,8 +45,8 @@ public class Day10 implements Day<String> {
         
         // Convert input string to ASCII bytes
         List<Integer> lengths = new ArrayList<>();
-        for (char c : input.toCharArray()) {
-            lengths.add((int) c);
+        for (int i = 0; i < input.length(); i++) {
+            lengths.add((int) input.charAt(i));
         }
         
         // Add suffix

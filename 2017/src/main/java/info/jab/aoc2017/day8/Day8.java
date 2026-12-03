@@ -1,11 +1,16 @@
 package info.jab.aoc2017.day8;
 
+import com.google.common.base.CharMatcher;
+import com.google.common.base.Splitter;
 import info.jab.aoc.Day;
 import com.putoet.resources.ResourceLines;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class Day8 implements Day<Integer> {
+
+    private static final Splitter WHITESPACE_SPLITTER = Splitter.on(CharMatcher.whitespace()).omitEmptyStrings();
 
     private record Instruction(
         String register,
@@ -66,16 +71,16 @@ public class Day8 implements Day<Integer> {
 
     private Instruction parseInstruction(String line) {
         // Format: "b inc 5 if a > 1"
-        var parts = line.trim().split("\\s+");
-        if (parts.length < 7) {
+        List<String> parts = WHITESPACE_SPLITTER.splitToList(line.trim());
+        if (parts.size() < 7) {
             throw new IllegalArgumentException("Invalid instruction format: " + line);
         }
-        var register = parts[0];
-        var operation = parts[1]; // "inc" or "dec"
-        var amount = Integer.parseInt(parts[2]);
-        var conditionRegister = parts[4];
-        var conditionOperator = parts[5]; // ">", "<", ">=", "<=", "==", "!="
-        var conditionValue = Integer.parseInt(parts[6]);
+        var register = parts.get(0);
+        var operation = parts.get(1); // "inc" or "dec"
+        var amount = Integer.parseInt(parts.get(2));
+        var conditionRegister = parts.get(4);
+        var conditionOperator = parts.get(5); // ">", "<", ">=", "<=", "==", "!="
+        var conditionValue = Integer.parseInt(parts.get(6));
         
         return new Instruction(register, operation, amount, conditionRegister, conditionOperator, conditionValue);
     }

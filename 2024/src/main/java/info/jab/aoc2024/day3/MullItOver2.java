@@ -69,7 +69,7 @@ public class MullItOver2 implements Solver<Integer> {
                         (acc, instruction) -> switch (instruction) {
                             case Do() -> new Acc(true, acc.sum());
                             case Dont() -> new Acc(false, acc.sum());
-                            case Mul(int m, int n) -> acc.enabled() ? new Acc(true, acc.sum() + m * n) : acc;
+                            case Mul(int m, int n) -> acc.enabled() ? new Acc(true, acc.sum() + m * (long) n) : acc;
                         },
                         (acc1, acc2) -> acc1
                 )
@@ -87,7 +87,7 @@ public class MullItOver2 implements Solver<Integer> {
                                 switch (instruction) {
                                     case Do() -> new Acc(true, acc.sum());
                                     case Dont() -> new Acc(false, acc.sum());
-                                    case Mul(int m, int n) -> acc.enabled() ? new Acc(true, acc.sum() + m * n) : acc;
+                                    case Mul(int m, int n) -> acc.enabled() ? new Acc(true, acc.sum() + m * (long) n) : acc;
                                 }
                 ))
                 .findAny().orElseThrow(() -> new IllegalStateException("No result found")).sum();

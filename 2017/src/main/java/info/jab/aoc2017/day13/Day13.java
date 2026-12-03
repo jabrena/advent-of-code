@@ -62,9 +62,9 @@ public class Day13 implements Day<Integer> {
             if (line.trim().isEmpty()) {
                 continue;
             }
-            String[] parts = line.split(": ");
-            int depth = Integer.parseInt(parts[0].trim());
-            int range = Integer.parseInt(parts[1].trim());
+            int separatorIndex = line.indexOf(": ");
+            int depth = Integer.parseInt(line.substring(0, separatorIndex).trim());
+            int range = Integer.parseInt(line.substring(separatorIndex + 2).trim());
             layers.put(depth, range);
         }
         

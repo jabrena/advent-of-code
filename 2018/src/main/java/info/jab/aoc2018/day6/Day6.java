@@ -19,9 +19,9 @@ public class Day6 implements Solver<Integer> {
         
         for (String line : lines) {
             if (line.trim().isEmpty()) continue;
-            String[] parts = line.split(",");
-            int x = Integer.parseInt(parts[0].trim());
-            int y = Integer.parseInt(parts[1].trim());
+            int separatorIndex = line.indexOf(',');
+            int x = Integer.parseInt(line.substring(0, separatorIndex).trim());
+            int y = Integer.parseInt(line.substring(separatorIndex + 1).trim());
             coordinates.add(new Point(x, y));
         }
         
@@ -123,9 +123,9 @@ public class Day6 implements Solver<Integer> {
         
         for (String line : lines) {
             if (line.trim().isEmpty()) continue;
-            String[] parts = line.split(",");
-            int x = Integer.parseInt(parts[0].trim());
-            int y = Integer.parseInt(parts[1].trim());
+            int separatorIndex = line.indexOf(',');
+            int x = Integer.parseInt(line.substring(0, separatorIndex).trim());
+            int y = Integer.parseInt(line.substring(separatorIndex + 1).trim());
             coordinates.add(new Point(x, y));
         }
         

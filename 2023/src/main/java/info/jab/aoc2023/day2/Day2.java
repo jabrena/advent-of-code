@@ -1,7 +1,9 @@
 package info.jab.aoc2023.day2;
 
+import com.google.common.base.Splitter;
 import com.putoet.resources.ResourceLines;
 import info.jab.aoc.Day;
+import java.util.Locale;
 import java.util.function.Function;
 import java.util.function.Predicate;
 
@@ -28,7 +30,7 @@ public class Day2 implements Day<Long> {
         }
 
         static CubeColor getColorFromName(String colorName) {
-            return switch (colorName.toLowerCase()) {
+            return switch (colorName.toLowerCase(Locale.ROOT)) {
                 case "red" -> RED;
                 case "green" -> GREEN;
                 case "blue" -> BLUE;
@@ -38,14 +40,15 @@ public class Day2 implements Day<Long> {
     }
 
     Predicate<String> isValidGame = game -> {
-        for (String cubeSet : game.split(":")[1].split(";")) {
-            var cubeSetParts = cubeSet.split(",");
+        for (String cubeSet : Splitter.on(';').split(gameData(game))) {
+            var cubeSetParts = Splitter.on(',').split(cubeSet);
             for (String item : cubeSetParts) {
-                var tuple = item.trim().split(" ");
-                String colorName = tuple[1];
+                String trimmedItem = item.trim();
+                int separatorIndex = trimmedItem.indexOf(' ');
+                int value = Integer.parseInt(trimmedItem.substring(0, separatorIndex));
+                String colorName = trimmedItem.substring(separatorIndex + 1).trim();
 
                 CubeColor cubeColor = CubeColor.getColorFromName(colorName);
-                int value = Integer.parseInt(tuple[0]);
                 int maxValue = cubeColor.getMaxValue();
 
                 if (value > maxValue) {
@@ -56,7 +59,10 @@ public class Day2 implements Day<Long> {
         return true;
     };
 
-    Function<String, Long> extractGameId = param -> Long.valueOf(param.split(":")[0].split(" ")[1]);
+    Function<String, Long> extractGameId = param -> {
+        String header = param.substring(0, param.indexOf(':'));
+        return Long.valueOf(header.substring(header.indexOf(' ') + 1).trim());
+    };
 
     // @formatter:off
 
@@ -75,12 +81,14 @@ public class Day2 implements Day<Long> {
         long green = 0L;
         long blue = 0L;
 
-        for (String cubeSet : param.split(":")[1].split(";")) {
-            for (String item : cubeSet.split(",")) {
-                var tuple = item.trim().split(" ");
-                int value = Integer.parseInt(tuple[0]);
+        for (String cubeSet : Splitter.on(';').split(gameData(param))) {
+            for (String item : Splitter.on(',').split(cubeSet)) {
+                String trimmedItem = item.trim();
+                int separatorIndex = trimmedItem.indexOf(' ');
+                int value = Integer.parseInt(trimmedItem.substring(0, separatorIndex));
+                String color = trimmedItem.substring(separatorIndex + 1).trim();
 
-                switch (tuple[1]) {
+                switch (color) {
                     case "red" -> red = Math.max(red, value);
                     case "green" -> green = Math.max(green, value);
                     case "blue" -> blue = Math.max(blue, value);
@@ -90,6 +98,10 @@ public class Day2 implements Day<Long> {
         }
         return red * green * blue;
     };
+
+    private static String gameData(String game) {
+        return game.substring(game.indexOf(':') + 1);
+    }
 
     // @formatter:off
 

@@ -88,11 +88,21 @@ public class ReindeerMaze {
         }
 
         public Direction rotateClockwise() {
-            return values()[(this.ordinal() + 1) % 4];
+            return switch (this) {
+                case EAST -> SOUTH;
+                case SOUTH -> WEST;
+                case WEST -> NORTH;
+                case NORTH -> EAST;
+            };
         }
 
         public Direction rotateCounterClockwise() {
-            return values()[(this.ordinal() + 3) % 4];
+            return switch (this) {
+                case EAST -> NORTH;
+                case NORTH -> WEST;
+                case WEST -> SOUTH;
+                case SOUTH -> EAST;
+            };
         }
 
         public Point move(Point point) {
@@ -119,8 +129,7 @@ public class ReindeerMaze {
         @Override
         public boolean equals(Object obj) {
             if (this == obj) return true;
-            if (obj == null || getClass() != obj.getClass()) return false;
-            State state = (State) obj;
+            if (!(obj instanceof State state)) return false;
             return score == state.score
                     && Objects.equals(position, state.position)
                     && direction == state.direction;

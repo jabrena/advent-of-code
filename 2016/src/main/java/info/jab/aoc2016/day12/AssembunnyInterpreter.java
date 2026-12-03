@@ -1,5 +1,6 @@
 package info.jab.aoc2016.day12;
 
+import com.google.common.base.Splitter;
 import info.jab.aoc.Solver;
 import info.jab.aoc2016.day12.instructions.Cpy;
 import info.jab.aoc2016.day12.instructions.Dec;
@@ -20,6 +21,8 @@ import java.util.List;
  * Uses sealed class hierarchy following Effective Java principles (prefer class hierarchies to tagged classes)
  */
 public class AssembunnyInterpreter implements Solver<Integer> {
+
+    private static final Splitter INSTRUCTION_SPLITTER = Splitter.on(' ');
 
     @Override
     public Integer solvePartOne(String fileName) {
@@ -45,30 +48,30 @@ public class AssembunnyInterpreter implements Solver<Integer> {
     private List<Instruction> parseInstructions(List<String> lines) {
         List<Instruction> instructions = new ArrayList<>(lines.size());
         for (String line : lines) {
-            String[] parts = line.split(" ");
-            String opStr = parts[0];
+            List<String> parts = INSTRUCTION_SPLITTER.splitToList(line);
+            String opStr = parts.get(0);
 
             switch (opStr) {
                 case "cpy" -> {
                     // cpy x y
-                    Source source = parseSource(parts[1]);
-                    int targetRegister = getRegisterIndex(parts[2]);
+                    Source source = parseSource(parts.get(1));
+                    int targetRegister = getRegisterIndex(parts.get(2));
                     instructions.add(new Cpy(source, targetRegister));
                 }
                 case "inc" -> {
                     // inc x
-                    int register = getRegisterIndex(parts[1]);
+                    int register = getRegisterIndex(parts.get(1));
                     instructions.add(new Inc(register));
                 }
                 case "dec" -> {
                     // dec x
-                    int register = getRegisterIndex(parts[1]);
+                    int register = getRegisterIndex(parts.get(1));
                     instructions.add(new Dec(register));
                 }
                 case "jnz" -> {
                     // jnz x y
-                    Source source = parseSource(parts[1]);
-                    int offset = Integer.parseInt(parts[2]);
+                    Source source = parseSource(parts.get(1));
+                    int offset = Integer.parseInt(parts.get(2));
                     instructions.add(new Jnz(source, offset));
                 }
                 default -> throw new IllegalArgumentException("Unknown instruction: " + opStr);

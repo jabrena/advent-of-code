@@ -4,9 +4,6 @@ import module java.base;
 
 import info.jab.aoc.Solver;
 import com.putoet.resources.ResourceLines;
-import it.unimi.dsi.fastutil.objects.ObjectArrayList;
-import it.unimi.dsi.fastutil.objects.ObjectList;
-import java.util.stream.Collector;
 
 /**
  * Handles dial rotation logic for a 0-99 dial.
@@ -15,7 +12,7 @@ import java.util.stream.Collector;
  * - Mutable state (eliminates DialState allocations)
  * - Single-pass processing (combines filtering and processing)
  * - Zero-allocation validation (avoids trim() and substring())
- * - FastUtil ObjectArrayList for efficient iteration (collected directly from stream)
+ * - Direct list iteration after the resource is loaded
  */
 public final class DialRotator3 implements Solver<Integer> {
 
@@ -30,19 +27,14 @@ public final class DialRotator3 implements Solver<Integer> {
      * - Mutable state to eliminate DialState record allocations
      * - Single-pass processing (filter and process in one loop)
      * - Zero-allocation validation (avoids trim() and substring())
-     * - FastUtil ObjectArrayList collected directly from stream (no intermediate List)
+     * - Direct list iteration after the resource is loaded
      *
      * @param fileName Input file name containing rotation sequences
      * @return The count of times the dial points at 0 after rotations
      */
     @Override
     public Integer solvePartOne(final String fileName) {
-        // Collect directly to ObjectArrayList to avoid intermediate List allocation
-        // Use try-with-resources to properly close the stream
-        final ObjectList<String> lines;
-        try (var stream = ResourceLines.stream(fileName)) {
-            lines = stream.collect(toObjectArrayList());
-        }
+        final var lines = ResourceLines.list(fileName);
 
         // Single-pass: filter and process in one loop with mutable state
         int position = INITIAL_POSITION;
@@ -71,7 +63,7 @@ public final class DialRotator3 implements Solver<Integer> {
      * - Mutable state to eliminate DialState record allocations
      * - Single-pass processing (filter and process in one loop)
      * - Zero-allocation validation (avoids trim() and substring())
-     * - FastUtil ObjectArrayList collected directly from stream (no intermediate List)
+     * - Direct list iteration after the resource is loaded
      * Complexity: O(n) instead of O(n×d) by using modular arithmetic to count zero crossings.
      *
      * @param fileName Input file name containing rotation sequences
@@ -79,12 +71,7 @@ public final class DialRotator3 implements Solver<Integer> {
      */
     @Override
     public Integer solvePartTwo(final String fileName) {
-        // Collect directly to ObjectArrayList to avoid intermediate List allocation
-        // Use try-with-resources to properly close the stream
-        final ObjectList<String> lines;
-        try (var stream = ResourceLines.stream(fileName)) {
-            lines = stream.collect(toObjectArrayList());
-        }
+        final var lines = ResourceLines.list(fileName);
 
         // Single-pass: filter and process in one loop with mutable state
         int position = INITIAL_POSITION;
@@ -189,21 +176,4 @@ public final class DialRotator3 implements Solver<Integer> {
         return rotateDial(currentPosition, direction, 1);
     }
 
-    /**
-     * Custom collector for ObjectArrayList that avoids intermediate List allocation.
-     * Collects directly from Stream to FastUtil ObjectArrayList for better performance.
-     *
-     * @return Collector that collects to ObjectArrayList
-     */
-    private static Collector<String, ?, ObjectList<String>> toObjectArrayList() {
-        return Collector.of(
-                ObjectArrayList::new,
-                (list, element) -> list.add(element),
-                (left, right) -> {
-                    left.addAll(right);
-                    return left;
-                },
-                Collector.Characteristics.IDENTITY_FINISH
-        );
-    }
 }

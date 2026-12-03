@@ -32,9 +32,9 @@ public class ReindeerMaze2 {
     /**
      * Dijkstra's algorithm combined with priority-based pathfinding
      *
-     * @param grid
-     * @param start
-     * @param end
+     * @param grid the maze grid
+     * @param start the starting position
+     * @param end the ending position
      */
     private void findPaths(Grid grid, Point start, Point end) {
         Map<Direction, Integer> seen = new HashMap<>();
@@ -94,7 +94,7 @@ public class ReindeerMaze2 {
     }
 
     private record State(Direction direction, int price, Set<Point> visited) {
-        static Comparator<State> PRICE_COMPARATOR = Comparator.comparing(State::price);
+        static Comparator<State> PRICE_COMPARATOR = Comparator.comparingInt(State::price);
 
         State turnRight() {
             return new State(direction.turnRight(), price + 1000, visited);

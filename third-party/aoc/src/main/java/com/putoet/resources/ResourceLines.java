@@ -1,18 +1,14 @@
 package com.putoet.resources;
 
 import java.io.*;
-import java.net.URISyntaxException;
-import java.nio.file.Files;
-import java.nio.file.Paths;
 import java.util.List;
 import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 /**
- * ResourceLines provides a simple way to read resources from the classpath and convert them to a List, Set or Stream of
- * lines. The resource name should start with a '/' and is relative to the classpath.
+ * ResourceLines provides a simple way to read resources from the classpath and convert them to a List or Set of lines.
+ * The resource name should start with a '/' and is relative to the classpath.
  */
 public class ResourceLines {
     private ResourceLines() {
@@ -43,33 +39,20 @@ public class ResourceLines {
     }
 
     /**
-     * Return a Stream of lines for the given resource name.
-     * @param resourceName The name of the resource
-     * @throws IllegalArgumentException if the resource does not exist or the URL is invalid
-     * @return A Stream of lines for the given resource name
-     */
-    public static Stream<String> stream(String resourceName) {
-        try {
-            final var url = ResourceLines.class.getResource(resourceName);
-            if (url == null)
-                throw new IllegalArgumentException("Invalid resource name '" + resourceName + "'");
-
-            final var path = Paths.get(url.toURI());
-            return Files.lines(path);
-        } catch (URISyntaxException | IOException exc) {
-            throw new IllegalArgumentException("Invalid resource name '" + resourceName + "'", exc);
-        }
-    }
-
-    /**
      * Return a List of lines (String) for the given file.
      * @param resourceName The file to read
      * @throws IllegalArgumentException if the resource does not exist or the URL is invalid
      * @return A List of lines for the given file
      */
     public static List<String> list(String resourceName) {
-        try (Stream<String> lines = stream(resourceName)) {
-            return lines.toList();
+        try (var input = inputStream(resourceName)) {
+            if (input == null) {
+                throw new IllegalArgumentException("Invalid resource name '" + resourceName + "'");
+            }
+            return new String(input.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8)
+                    .lines().toList();
+        } catch (IOException exc) {
+            throw new IllegalArgumentException("Invalid resource name '" + resourceName + "'", exc);
         }
     }
 
@@ -80,9 +63,7 @@ public class ResourceLines {
      * @return A Set of lines for the given resource name
      */
     public static Set<String> set(String resourceName) {
-        try (Stream<String> lines = stream(resourceName)) {
-            return lines.collect(Collectors.toSet());
-        }
+        return list(resourceName).stream().collect(Collectors.toSet());
     }
 
     /**
@@ -92,9 +73,7 @@ public class ResourceLines {
      * @return A String with all lines concatenated for the given resource name
      */
     public static String line(String resourceName) {
-        try (Stream<String> lines = stream(resourceName)) {
-            return lines.collect(Collectors.joining());
-        }
+        return list(resourceName).stream().collect(Collectors.joining());
     }
 
     /**
@@ -106,8 +85,6 @@ public class ResourceLines {
      * @return A List of objects for the given resource name
      */
     public static <T> List<T> list(String resourceName, Function<String,T> of) {
-        try (Stream<String> lines = stream(resourceName)) {
-            return lines.map(of).toList();
-        }
+        return list(resourceName).stream().map(of).toList();
     }
 }

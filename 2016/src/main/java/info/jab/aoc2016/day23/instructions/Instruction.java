@@ -3,6 +3,7 @@ package info.jab.aoc2016.day23.instructions;
 import info.jab.aoc2016.day23.ExecutionResult;
 import info.jab.aoc2016.day23.ProgramState;
 
+import java.util.Locale;
 import java.util.Optional;
 
 /**
@@ -26,7 +27,7 @@ public sealed interface Instruction
         if (instruction == null || instruction.isBlank()) {
             return Optional.empty();
         }
-        return switch (instruction.toLowerCase()) {
+        return switch (instruction.toLowerCase(Locale.ROOT)) {
             case "cpy" -> Optional.of(new Copy());
             case "inc" -> Optional.of(new Increment());
             case "dec" -> Optional.of(new Decrement());
@@ -41,7 +42,7 @@ public sealed interface Instruction
      * Get the instruction name as a lowercase string
      */
     default String getName() {
-        return this.getClass().getSimpleName().toLowerCase();
+        return this.getClass().getSimpleName().toLowerCase(Locale.ROOT);
     }
 }
 

@@ -34,7 +34,8 @@ public class Day5 implements Solver<Integer> {
         StringBuilder sb = new StringBuilder();
         char upperType = Character.toUpperCase(unitType);
         
-        for (char c : polymer.toCharArray()) {
+        for (int i = 0; i < polymer.length(); i++) {
+            char c = polymer.charAt(i);
             if (c != unitType && c != upperType) {
                 sb.append(c);
             }
@@ -46,7 +47,8 @@ public class Day5 implements Solver<Integer> {
     private String reducePolymer(String polymer) {
         List<Character> result = new ArrayList<>();
         
-        for (char c : polymer.toCharArray()) {
+        for (int i = 0; i < polymer.length(); i++) {
+            char c = polymer.charAt(i);
             if (result.isEmpty()) {
                 result.add(c);
             } else {

@@ -155,9 +155,9 @@ public class Day15Old {
             .map(arr -> arr[0])
             .map(str -> str.replace(SENSOR_AT_X_PREFIX, ""))
             .forEach(str -> {
-                var parts = str.split(",");
-                int x = Integer.parseInt(parts[0].trim()) + (int) Math.abs(absoluteMinX);
-                int y = Integer.parseInt(parts[1].trim().replace(Y_EQUALS_PREFIX, ""));
+                int commaIndex = str.indexOf(',');
+                int x = Integer.parseInt(str.substring(0, commaIndex).trim()) + (int) Math.abs(absoluteMinX);
+                int y = Integer.parseInt(str.substring(commaIndex + 1).trim().replace(Y_EQUALS_PREFIX, ""));
 
                 matrix[y][x] = "S";
             });
@@ -170,9 +170,9 @@ public class Day15Old {
             .map(arr -> arr[1])
             .map(str -> str.replace(CLOSEST_BEACON_IS_AT_X_PREFIX, ""))
             .forEach(str -> {
-                var parts = str.split(",");
-                int x = Integer.parseInt(parts[0].trim()) + (int) Math.abs(absoluteMinX);
-                int y = Integer.parseInt(parts[1].trim().replace(Y_EQUALS_PREFIX, ""));
+                int commaIndex = str.indexOf(',');
+                int x = Integer.parseInt(str.substring(0, commaIndex).trim()) + (int) Math.abs(absoluteMinX);
+                int y = Integer.parseInt(str.substring(commaIndex + 1).trim().replace(Y_EQUALS_PREFIX, ""));
 
                 matrix[y][x] = "B";
             });

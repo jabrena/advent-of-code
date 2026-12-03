@@ -16,9 +16,10 @@ public class Day4 implements Day<Long> {
 
     // @formatter:off
     private Function<String, List<Integer>> toListOfIntegers = arr -> {
-        String[] parts1 = arr.split("-");
+        int separatorIndex = arr.indexOf('-');
         return IntStream
-                .rangeClosed(Integer.parseInt(parts1[0]), Integer.parseInt(parts1[1]))
+                .rangeClosed(Integer.parseInt(arr.substring(0, separatorIndex)),
+                        Integer.parseInt(arr.substring(separatorIndex + 1)))
                 .boxed()
                 .toList();
     };
@@ -28,8 +29,9 @@ public class Day4 implements Day<Long> {
     private record Tuple(List<Integer> part1, List<Integer> part2) {}
 
     private Function<String, Tuple> toTuple = param -> {
-        String[] arr = param.split(",");
-        return new Tuple(toListOfIntegers.apply(arr[0]), toListOfIntegers.apply(arr[1]));
+        int separatorIndex = param.indexOf(',');
+        return new Tuple(toListOfIntegers.apply(param.substring(0, separatorIndex)),
+                toListOfIntegers.apply(param.substring(separatorIndex + 1)));
     };
 
     @Override
@@ -50,7 +52,7 @@ public class Day4 implements Day<Long> {
 
     @Override
     public Long getPart2Result(String fileName) {
-        /**
+        /*
          * Detect if 2 Arrays Overlaps
          */
         Function<Tuple, Boolean> detectOverlap = tuple -> {

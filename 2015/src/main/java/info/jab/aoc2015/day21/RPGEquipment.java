@@ -1,5 +1,6 @@
 package info.jab.aoc2015.day21;
 
+import com.google.common.base.Splitter;
 import com.putoet.resources.ResourceLines;
 import info.jab.aoc.Solver;
 
@@ -16,6 +17,8 @@ import java.util.stream.Stream;
  * - Immutable data structures
  */
 public final class RPGEquipment implements Solver<Integer> {
+
+    private static final Splitter STAT_SPLITTER = Splitter.on(": ");
 
     @SuppressWarnings("null")
     private static final List<Item> WEAPONS = List.of(
@@ -51,7 +54,7 @@ public final class RPGEquipment implements Solver<Integer> {
     @Override
     public Integer solvePartOne(final String fileName) {
         final List<String> lines = ResourceLines.list(fileName);
-        final Character boss = parseBoss(lines);
+        final Combatant boss = parseBoss(lines);
 
         return generateAllEquipmentCombinations()
                 .filter(equipment -> playerWins(equipment.toCharacter(), boss))
@@ -63,7 +66,7 @@ public final class RPGEquipment implements Solver<Integer> {
     @Override
     public Integer solvePartTwo(final String fileName) {
         final List<String> lines = ResourceLines.list(fileName);
-        final Character boss = parseBoss(lines);
+        final Combatant boss = parseBoss(lines);
 
         return generateAllEquipmentCombinations()
                 .filter(equipment -> !playerWins(equipment.toCharacter(), boss))
@@ -117,39 +120,39 @@ public final class RPGEquipment implements Solver<Integer> {
     /**
      * Pure function: parses boss stats using stream API.
      */
-    private Character parseBoss(final List<String> lines) {
+    private Combatant parseBoss(final List<String> lines) {
         final int hitPoints = lines.stream()
                 .filter(line -> line.startsWith("Hit Points:"))
-                .mapToInt(line -> Integer.parseInt(line.split(": ")[1]))
+                .mapToInt(line -> Integer.parseInt(STAT_SPLITTER.splitToList(line).get(1)))
                 .findFirst()
                 .orElse(0);
 
         final int damage = lines.stream()
                 .filter(line -> line.startsWith("Damage:"))
-                .mapToInt(line -> Integer.parseInt(line.split(": ")[1]))
+                .mapToInt(line -> Integer.parseInt(STAT_SPLITTER.splitToList(line).get(1)))
                 .findFirst()
                 .orElse(0);
 
         final int armor = lines.stream()
                 .filter(line -> line.startsWith("Armor:"))
-                .mapToInt(line -> Integer.parseInt(line.split(": ")[1]))
+                .mapToInt(line -> Integer.parseInt(STAT_SPLITTER.splitToList(line).get(1)))
                 .findFirst()
                 .orElse(0);
 
-        return new Character(hitPoints, damage, armor);
+        return new Combatant(hitPoints, damage, armor);
     }
 
     /**
      * Pure function: determines if player wins using functional recursion.
      */
-    private boolean playerWins(final Character player, final Character boss) {
+    private boolean playerWins(final Combatant player, final Combatant boss) {
         return simulateBattle(player, boss);
     }
 
     /**
      * Pure recursive function: simulates battle without mutating state.
      */
-    private boolean simulateBattle(final Character player, final Character boss) {
+    private boolean simulateBattle(final Combatant player, final Combatant boss) {
         if (boss.hitPoints() <= 0) {
             return true;
         }
@@ -159,7 +162,7 @@ public final class RPGEquipment implements Solver<Integer> {
 
         // Player attacks first
         final int playerDamage = Math.max(1, player.damage() - boss.armor());
-        final Character newBoss = new Character(boss.hitPoints() - playerDamage, boss.damage(), boss.armor());
+        final Combatant newBoss = new Combatant(boss.hitPoints() - playerDamage, boss.damage(), boss.armor());
 
         if (newBoss.hitPoints() <= 0) {
             return true;
@@ -167,7 +170,7 @@ public final class RPGEquipment implements Solver<Integer> {
 
         // Boss attacks
         final int bossDamage = Math.max(1, boss.damage() - player.armor());
-        final Character newPlayer = new Character(player.hitPoints() - bossDamage, player.damage(), player.armor());
+        final Combatant newPlayer = new Combatant(player.hitPoints() - bossDamage, player.damage(), player.armor());
 
         return simulateBattle(newPlayer, newBoss);
     }

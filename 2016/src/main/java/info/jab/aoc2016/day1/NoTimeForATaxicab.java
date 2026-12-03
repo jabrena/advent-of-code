@@ -1,5 +1,6 @@
 package info.jab.aoc2016.day1;
 
+import com.google.common.base.Splitter;
 import com.putoet.resources.ResourceLines;
 import info.jab.aoc.Solver;
 
@@ -11,6 +12,8 @@ import java.util.Set;
  * Calculates distances based on navigation instructions.
  */
 public final class NoTimeForATaxicab implements Solver<Integer> {
+
+    private static final Splitter INSTRUCTION_SPLITTER = Splitter.on(", ");
 
     @Override
     public Integer solvePartOne(final String fileName) {
@@ -25,7 +28,7 @@ public final class NoTimeForATaxicab implements Solver<Integer> {
     }
 
     public Integer calculateDistance(final String instructionLine) {
-        var instructions = instructionLine.split(", ");
+        var instructions = INSTRUCTION_SPLITTER.split(instructionLine);
         
         Position position = new Position(0, 0);
         Direction direction = Direction.NORTH;
@@ -42,7 +45,7 @@ public final class NoTimeForATaxicab implements Solver<Integer> {
     }
     
     public Integer calculateFirstRevisitedDistance(final String instructionLine) {
-        var instructions = instructionLine.split(", ");
+        var instructions = INSTRUCTION_SPLITTER.split(instructionLine);
         
         Position position = new Position(0, 0);
         Direction direction = Direction.NORTH;
