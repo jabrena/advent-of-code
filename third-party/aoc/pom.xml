@@ -20,6 +20,11 @@
 
   <dependencies>
     <dependency>
+      <groupId>com.google.errorprone</groupId>
+      <artifactId>error_prone_annotations</artifactId>
+      <version>${error-prone-annotations.version}</version>
+    </dependency>
+    <dependency>
       <groupId>com.diogonunes</groupId>
       <artifactId>JColor</artifactId>
       <version>${jcolor.version}</version>
