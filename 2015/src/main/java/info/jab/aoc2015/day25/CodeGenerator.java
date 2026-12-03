@@ -5,7 +5,6 @@ import info.jab.aoc.Solver;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import java.util.stream.Collectors;
 
 /**
  * Solver for code generation problems.
@@ -23,8 +22,7 @@ public final class CodeGenerator implements Solver<Long> {
 
     @Override
     public Long solvePartOne(final String fileName) {
-        final String input = ResourceLines.stream(fileName)
-                .collect(Collectors.joining("\n"));
+        final String input = ResourceLines.line(fileName);
 
         final Position position = parsePosition(input);
         final long sequencePosition = calculateSequencePosition(position.row(), position.column());

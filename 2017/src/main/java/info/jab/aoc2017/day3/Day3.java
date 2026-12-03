@@ -46,22 +46,22 @@ public class Day3 implements Day<Integer> {
         int x;
         int y;
         switch (side) {
-            case 0: // Right side
+            case 0 -> { // Right side
                 x = ring;
                 y = -ring + 1 + offsetInSide;
-                break;
-            case 1: // Top side
+            }
+            case 1 -> { // Top side
                 x = ring - 1 - offsetInSide;
                 y = ring;
-                break;
-            case 2: // Left side
+            }
+            case 2 -> { // Left side
                 x = -ring;
                 y = ring - 1 - offsetInSide;
-                break;
-            default: // Bottom side (case 3)
+            }
+            default -> { // Bottom side (case 3)
                 x = -ring + 1 + offsetInSide;
                 y = -ring;
-                break;
+            }
         }
         
         // Manhattan distance from (x, y) to (0, 0)
@@ -95,22 +95,22 @@ public class Day3 implements Day<Integer> {
                     int x;
                     int y;
                     switch (side) {
-                        case 0: // Right side
+                        case 0 -> { // Right side
                             x = ring;
                             y = -ring + 1 + offset;
-                            break;
-                        case 1: // Top side
+                        }
+                        case 1 -> { // Top side
                             x = ring - 1 - offset;
                             y = ring;
-                            break;
-                        case 2: // Left side
+                        }
+                        case 2 -> { // Left side
                             x = -ring;
                             y = ring - 1 - offset;
-                            break;
-                        default: // Bottom side (case 3)
+                        }
+                        default -> { // Bottom side (case 3)
                             x = -ring + 1 + offset;
                             y = -ring;
-                            break;
+                        }
                     }
                     
                     // Calculate sum of adjacent squares (8 directions including diagonals)

@@ -1,8 +1,8 @@
 package info.jab.aoc2024.day18;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Queue;
@@ -26,7 +26,7 @@ public class RamRun {
         int[][] directions = {{0, 1}, {1, 0}, {0, -1}, {-1, 0}};
 
         // BFS queue to store the current position and steps taken
-        Queue<int[]> queue = new LinkedList<>();
+        Queue<int[]> queue = new ArrayDeque<>();
         queue.add(new int[]{0, 0, 0}); // Start at (0, 0) with 0 steps
 
         // Visited array to avoid revisiting cells

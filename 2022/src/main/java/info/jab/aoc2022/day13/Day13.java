@@ -58,7 +58,7 @@ public class Day13 implements Day<Integer> {
 
     private int compare(Object left, Object right) {
         if (left instanceof Integer leftInt && right instanceof Integer rightInt) {
-            return Integer.compare(leftInt, rightInt) * -1;
+            return Integer.compare(rightInt, leftInt);
         }
         if (left instanceof Integer) {
             return compare(List.of(left), right);
@@ -68,8 +68,8 @@ public class Day13 implements Day<Integer> {
         }
 
         // both are lists
-        List<Integer> leftList = (List<Integer>) left;
-        List<Integer> rightList = (List<Integer>) right;
+        List<?> leftList = (List<?>) left;
+        List<?> rightList = (List<?>) right;
         for (int i = 0; i < leftList.size(); i++) {
             if (i >= rightList.size()) {
                 // Ran out of objects on the right

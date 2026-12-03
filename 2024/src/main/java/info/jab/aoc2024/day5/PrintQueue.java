@@ -21,9 +21,9 @@ class PrintQueue implements Solver<Integer> {
 
         for (String line : lines) {
             if (line.contains("|")) {
-                String[] parts = line.split("\\|");
-                int first = Integer.parseInt(parts[0]);
-                int second = Integer.parseInt(parts[1]);
+                int separatorIndex = line.indexOf('|');
+                int first = Integer.parseInt(line.substring(0, separatorIndex));
+                int second = Integer.parseInt(line.substring(separatorIndex + 1));
                 ordering.computeIfAbsent(first, k -> new HashSet<>()).add(second);
             }
         }

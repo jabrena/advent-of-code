@@ -9,22 +9,26 @@ import com.putoet.resources.ResourceLines;
 
 public class ChronospatialComputer2 {
 
-    private record InputData(Integer a, Integer b, Integer c, List<Integer> opcodes) {}
+    record InputData(Integer a, Integer b, Integer c, List<Integer> opcodes) {}
 
     public InputData loadData(String fileName) {
         var list = ResourceLines.list(fileName);
         List<String> lines = list.stream().map(String::trim).filter(line -> !line.isEmpty()).toList();
 
         // Parse registers
-        var a = Integer.parseInt(lines.get(0).split(": ")[1]);
-        var b = Integer.parseInt(lines.get(1).split(": ")[1]);
-        var c = Integer.parseInt(lines.get(2).split(": ")[1]);
+        var a = Integer.parseInt(valueAfterLabel(lines.get(0)));
+        var b = Integer.parseInt(valueAfterLabel(lines.get(1)));
+        var c = Integer.parseInt(valueAfterLabel(lines.get(2)));
 
         // Parse program
-        String programLine = lines.get(3).split(": ")[1];
+        String programLine = valueAfterLabel(lines.get(3));
         var opcodes = Arrays.stream(programLine.split(",")).map(Integer::parseInt).toList();
 
         return new InputData(a, b, c, opcodes);
+    }
+
+    private String valueAfterLabel(String line) {
+        return line.substring(line.indexOf(": ") + 2);
     }
 
     public String part1(String fileName) {
@@ -82,7 +86,9 @@ public class ChronospatialComputer2 {
 
     private long processRemainingProgram(List<Integer> remainingProgram, List<Integer> program, long accumulator) {
         accumulator--; // Decrement accumulator
-        program.add(0, remainingProgram.remove(remainingProgram.size() - 1)); // Add last element of remainingProgram to the start of program
+        int lastIndex = remainingProgram.size() - 1;
+        Integer lastOpcode = remainingProgram.remove(/* index */ lastIndex);
+        program.add(0, lastOpcode); // Add last element of remainingProgram to the start of program
         return accumulator;
     }
 

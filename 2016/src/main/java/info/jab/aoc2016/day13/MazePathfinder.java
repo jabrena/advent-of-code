@@ -50,7 +50,7 @@ public class MazePathfinder implements Solver<Integer> {
      * Find shortest path using BFS
      */
     private int findShortestPath(int startX, int startY, int targetX, int targetY, int favoriteNumber) {
-        Queue<Point> queue = new LinkedList<>();
+        Queue<Point> queue = new ArrayDeque<>();
         Set<Point> visited = new HashSet<>();
         
         Point start = new Point(startX, startY, 0);
@@ -92,7 +92,7 @@ public class MazePathfinder implements Solver<Integer> {
      * Count all locations reachable in at most maxSteps steps using BFS
      */
     private int countReachableLocations(int startX, int startY, int maxSteps, int favoriteNumber) {
-        Queue<Point> queue = new LinkedList<>();
+        Queue<Point> queue = new ArrayDeque<>();
         Set<Point> visited = new HashSet<>();
         
         Point start = new Point(startX, startY, 0);
@@ -147,8 +147,7 @@ public class MazePathfinder implements Solver<Integer> {
         @Override
         public boolean equals(Object obj) {
             if (this == obj) return true;
-            if (obj == null || getClass() != obj.getClass()) return false;
-            Point point = (Point) obj;
+            if (!(obj instanceof Point point)) return false;
             return x == point.x && y == point.y;
         }
         

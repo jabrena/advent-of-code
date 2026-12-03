@@ -22,7 +22,7 @@ public class Day8 implements Day<Integer> {
     record Tuple(boolean isVisible, Integer distance) {}
 
     private Tuple getDistanceAndVisibility(Grid grid, int x, int y, Edge edge) {
-        int treeHeight = Character.getNumericValue(grid.get(x, y));
+        int treeHeight = Character.digit(grid.get(x, y), 10);
         Point start = Point.of(x, y);
         
         Point direction = switch (edge) {
@@ -38,7 +38,7 @@ public class Day8 implements Day<Integer> {
         // Scan until we hit a tree >= treeHeight or go out of bounds
         // scanDirection includes points where stopCondition is false (height < treeHeight)
         List<Point> scanned = GridDirections.scanDirection(grid, scanStart, direction, 
-            c -> Character.getNumericValue(c) >= treeHeight);
+            c -> Character.digit(c, 10) >= treeHeight);
         
         // Calculate where we stopped: scanStart + direction * scanned.size()
         Point stopPoint = Point.of(
@@ -51,7 +51,7 @@ public class Day8 implements Day<Integer> {
         // If we hit a blocker with height == treeHeight, include it in distance
         int distance = scanned.size();
         if (hitBlocker) {
-            int blockerHeight = Character.getNumericValue(grid.get(stopPoint));
+            int blockerHeight = Character.digit(grid.get(stopPoint), 10);
             if (blockerHeight == treeHeight) {
                 distance++; // Original code counts trees with equal height
             }

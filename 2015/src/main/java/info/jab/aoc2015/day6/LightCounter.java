@@ -1,6 +1,8 @@
 package info.jab.aoc2015.day6;
 
+import com.google.common.base.Splitter;
 import java.util.Arrays;
+import java.util.List;
 import java.util.function.IntUnaryOperator;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -11,6 +13,8 @@ import com.putoet.resources.ResourceLines;
 import info.jab.aoc.Solver;
 
 public class LightCounter implements Solver<Long> {
+
+    private static final Splitter COORDINATE_SPLITTER = Splitter.on(',');
 
     /**
      * Maximum input length to prevent ReDoS attacks.
@@ -33,13 +37,13 @@ public class LightCounter implements Solver<Long> {
             throw new IllegalArgumentException("Invalid format: " + line);
         }
 
-        String[] startCoords = matcher.group(2).split(",");
-        String[] endCoords = matcher.group(3).split(",");
+        List<String> startCoords = COORDINATE_SPLITTER.splitToList(matcher.group(2));
+        List<String> endCoords = COORDINATE_SPLITTER.splitToList(matcher.group(3));
 
         return new LightCommand(
             CommandType.fromString(matcher.group(1)),
-            new Point(Integer.parseInt(startCoords[0]), Integer.parseInt(startCoords[1])),
-            new Point(Integer.parseInt(endCoords[0]), Integer.parseInt(endCoords[1])));
+            new Point(Integer.parseInt(startCoords.get(0)), Integer.parseInt(startCoords.get(1))),
+            new Point(Integer.parseInt(endCoords.get(0)), Integer.parseInt(endCoords.get(1))));
     }
 
     private void applyCommand(int[][] grid, Point start, Point end, IntUnaryOperator operation) {

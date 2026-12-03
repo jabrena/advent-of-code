@@ -9,6 +9,9 @@ import com.putoet.resources.ResourceLines;
 
 class CrossedWires2 {
 
+    private record Gate(String input1, String operation, String input2, String output) {
+    }
+
     public String solvePartTwo(String fileName) {
         List<String> input = ResourceLines.list(fileName);
 
@@ -28,34 +31,45 @@ class CrossedWires2 {
 
     private Set<String> process(List<String> input, String line) {
         Set<String> wrong = new HashSet<>();
-        String[] parts = line.split(" ");
+        Gate gate = parseGate(line);
 
         // Checking for correctness.
-        if (parts[4].startsWith("z") && !parts[1].equals("XOR") && !parts[4].equals("z45")) {
-            wrong.add(parts[4]);
+        if (gate.output().startsWith("z") && !gate.operation().equals("XOR") && !gate.output().equals("z45")) {
+            wrong.add(gate.output());
         }
-        if (parts[1].equals("XOR") &&
-                !List.of("x", "y", "z").contains(parts[4].split("")[0]) &&
-                !List.of("x", "y", "z").contains(parts[0].split("")[0]) &&
-                !List.of("x", "y", "z").contains(parts[2].split("")[0])) {
-            wrong.add(parts[4]);
+        if (gate.operation().equals("XOR") &&
+                !List.of("x", "y", "z").contains(gate.output().substring(0, 1)) &&
+                !List.of("x", "y", "z").contains(gate.input1().substring(0, 1)) &&
+                !List.of("x", "y", "z").contains(gate.input2().substring(0, 1))) {
+            wrong.add(gate.output());
         }
-        if (parts[1].equals("AND") && (!parts[0].equals("x00")) && (!parts[2].equals("x00"))) {
+        if (gate.operation().equals("AND") && !gate.input1().equals("x00") && !gate.input2().equals("x00")) {
             input.stream()
-                 .map(subline -> subline.split(" "))
-                 .filter(subparts -> subparts.length > 2 &&
-                         (parts[4].equals(subparts[0]) || parts[4].equals(subparts[2])) &&
-                         !subparts[1].equals("OR"))
-                 .forEach(subparts -> wrong.add(parts[4]));
+                 .filter(subline -> subline.contains(" -> "))
+                 .map(CrossedWires2::parseGate)
+                 .filter(subgate -> (gate.output().equals(subgate.input1()) || gate.output().equals(subgate.input2())) &&
+                         !subgate.operation().equals("OR"))
+                 .forEach(subgate -> wrong.add(gate.output()));
         }
-        if (parts[1].equals("XOR")) {
+        if (gate.operation().equals("XOR")) {
             input.stream()
-                 .map(subline -> subline.split(" "))
-                 .filter(subparts -> subparts.length > 2 &&
-                         (parts[4].equals(subparts[0]) || parts[4].equals(subparts[2])) &&
-                         subparts[1].equals("OR"))
-                 .forEach(subparts -> wrong.add(parts[4]));
+                 .filter(subline -> subline.contains(" -> "))
+                 .map(CrossedWires2::parseGate)
+                 .filter(subgate -> (gate.output().equals(subgate.input1()) || gate.output().equals(subgate.input2())) &&
+                         subgate.operation().equals("OR"))
+                 .forEach(subgate -> wrong.add(gate.output()));
         }
         return wrong;
+    }
+
+    private static Gate parseGate(String line) {
+        int firstSeparator = line.indexOf(' ');
+        int secondSeparator = line.indexOf(' ', firstSeparator + 1);
+        int arrow = line.indexOf(" -> ", secondSeparator + 1);
+        return new Gate(
+                line.substring(0, firstSeparator),
+                line.substring(firstSeparator + 1, secondSeparator),
+                line.substring(secondSeparator + 1, arrow),
+                line.substring(arrow + 4));
     }
 }

@@ -57,12 +57,13 @@ public class BridgeRepair implements Solver<Long> {
     public Long calculateResult(String fileName, boolean allowConcat) {
         return ResourceLines.list(fileName).stream()
             .filter(line -> {
-                String[] parts = line.split(":");
-                long target = Long.parseLong(parts[0].trim());
-                long[] numbers = Arrays.stream(parts[1].trim().split(" ")).mapToLong(Long::parseLong).toArray();
+                int separatorIndex = line.indexOf(':');
+                long target = Long.parseLong(line.substring(0, separatorIndex).trim());
+                long[] numbers = Arrays.stream(line.substring(separatorIndex + 1).trim().split(" "))
+                        .mapToLong(Long::parseLong).toArray();
                 return recursive(numbers, target, 0, numbers[0], allowConcat);
             })
-            .mapToLong(line -> Long.parseLong(line.split(":")[0].trim()))
+            .mapToLong(line -> Long.parseLong(line.substring(0, line.indexOf(':')).trim()))
             .sum();
     }
 

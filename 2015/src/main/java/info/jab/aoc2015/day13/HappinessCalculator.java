@@ -146,6 +146,7 @@ public class HappinessCalculator implements Solver<Integer> {
             ));
     }
 
+    @Override
     public Integer solvePartOne(String fileName) {
         var lines = ResourceLines.list(fileName);
         var happinessMap = getHappinessMap(lines);
@@ -153,6 +154,7 @@ public class HappinessCalculator implements Solver<Integer> {
         return findOptimalHappiness(people, happinessMap);
     }
 
+    @Override
     public Integer solvePartTwo(String fileName) {
         var lines = ResourceLines.list(fileName);
         var happinessMap = getHappinessMap(lines);

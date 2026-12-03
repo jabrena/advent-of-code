@@ -26,7 +26,7 @@ public class BathroomSecurity2 implements Solver<String>{
     private enum Move {
         U, D, L, R;
 
-        public static Move fromChar(char direction) {
+        private static Move fromChar(char direction) {
             return Move.valueOf(String.valueOf(direction));
         }
     }
@@ -66,7 +66,8 @@ public class BathroomSecurity2 implements Solver<String>{
         Direction current = initializeStartPosition(grid);
         List<String> lines = ResourceLines.list(fileName);
         for (String line : lines) {
-            for (char move : line.toCharArray()) {
+            for (int i = 0; i < line.length(); i++) {
+                char move = line.charAt(i);
                 Direction next = current.move(move);
                 if (grid.contains(next.point())) {
                     current = next;
@@ -86,7 +87,8 @@ public class BathroomSecurity2 implements Solver<String>{
     
         List<String> lines = ResourceLines.list(fileName);
         for (String line : lines) {
-            for (char move : line.toCharArray()) {
+            for (int i = 0; i < line.length(); i++) {
+                char move = line.charAt(i);
                 Direction next = current.move(move);
                 if (isValidPosition(next.point(), grid)) {
                     current = next;

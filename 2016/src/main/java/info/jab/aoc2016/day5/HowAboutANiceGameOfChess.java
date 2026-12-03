@@ -5,7 +5,7 @@ import info.jab.aoc.Solver;
 
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
-import java.util.concurrent.atomic.AtomicInteger;
+import java.nio.charset.StandardCharsets;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
@@ -79,12 +79,12 @@ public final class HowAboutANiceGameOfChess implements Solver<String> {
     private String findPasswordWithPosition(final String doorId) {
         char[] password = new char[PASSWORD_LENGTH];
         boolean[] filled = new boolean[PASSWORD_LENGTH];
-        AtomicInteger filledCount = new AtomicInteger(0);
+        int filledCount = 0;
         
         int startIndex = 0;
         
         try {
-            while (filledCount.get() < PASSWORD_LENGTH) {
+            while (filledCount < PASSWORD_LENGTH) {
                 int endIndex = startIndex + BATCH_SIZE;
                 
                 var batchMatches = IntStream.range(startIndex, endIndex)
@@ -110,8 +110,8 @@ public final class HowAboutANiceGameOfChess implements Solver<String> {
                     if (m.pos < PASSWORD_LENGTH && !filled[m.pos]) {
                         password[m.pos] = m.val;
                         filled[m.pos] = true;
-                        filledCount.incrementAndGet();
-                        if (filledCount.get() == PASSWORD_LENGTH) break;
+                        filledCount++;
+                        if (filledCount == PASSWORD_LENGTH) break;
                     }
                 }
                 
@@ -149,7 +149,7 @@ public final class HowAboutANiceGameOfChess implements Solver<String> {
         
         byte[] hash(String input) {
             md.reset();
-            md.update(input.getBytes());
+            md.update(input.getBytes(StandardCharsets.UTF_8));
             return md.digest();
         }
     }

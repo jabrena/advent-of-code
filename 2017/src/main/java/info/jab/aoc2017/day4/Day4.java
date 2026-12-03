@@ -1,11 +1,13 @@
 package info.jab.aoc2017.day4;
 
+import com.google.common.base.Splitter;
 import com.putoet.resources.ResourceLines;
 import info.jab.aoc.Day;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.regex.Pattern;
 
 public class Day4 implements Day<Integer> {
 
@@ -20,10 +22,10 @@ public class Day4 implements Day<Integer> {
     }
     
     private boolean isValidPassphrase(String passphrase) {
-        String[] words = passphrase.trim().split("\\s+");
+        List<String> words = Splitter.on(Pattern.compile("\\s+")).omitEmptyStrings().splitToList(passphrase.trim());
         
         // Empty passphrase is invalid
-        if (words.length == 0 || (words.length == 1 && words[0].isEmpty())) {
+        if (words.isEmpty()) {
             return false;
         }
         
@@ -49,10 +51,10 @@ public class Day4 implements Day<Integer> {
     }
     
     private boolean isValidPassphrasePart2(String passphrase) {
-        String[] words = passphrase.trim().split("\\s+");
+        List<String> words = Splitter.on(Pattern.compile("\\s+")).omitEmptyStrings().splitToList(passphrase.trim());
         
         // Empty passphrase is invalid
-        if (words.length == 0 || (words.length == 1 && words[0].isEmpty())) {
+        if (words.isEmpty()) {
             return false;
         }
         

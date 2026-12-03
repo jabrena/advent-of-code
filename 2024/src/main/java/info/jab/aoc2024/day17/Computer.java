@@ -29,7 +29,7 @@ class Computer {
             boolean skipIncrease = false;
             switch (opcodes.get(ip)) {
                 case 0 -> {
-                    long den = (long) Math.pow(2, combOp);
+                    long den = (long) Math.pow(2, (double) combOp);
                     a = a / den;
                 }
                 case 1 -> b = b ^ litOp;
@@ -45,11 +45,11 @@ class Computer {
                 case 4 -> b = b ^ c;
                 case 5 -> out.add((int) (combOp % 8L));
                 case 6 -> {
-                    long den = (long) Math.pow(2, combOp);
+                    long den = (long) Math.pow(2, (double) combOp);
                     b = a / den;
                 }
                 case 7 -> {
-                    long den = (long) Math.pow(2, combOp);
+                    long den = (long) Math.pow(2, (double) combOp);
                     c = a / den;
                 }
                 default -> {

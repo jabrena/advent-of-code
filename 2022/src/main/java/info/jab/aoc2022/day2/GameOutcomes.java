@@ -5,7 +5,7 @@ enum GameOutcomes {
     DRAW(3),
     WIN(6);
 
-    private int value;
+    private final int value;
 
     GameOutcomes(int value) {
         this.value = value;

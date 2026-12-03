@@ -7,8 +7,8 @@ import java.util.function.UnaryOperator;
 
 /**
  * A (comparable) point in a 2D grid. Points are by default ordered by Y and then by X.
- * @param x
- * @param y
+ * @param x the horizontal coordinate
+ * @param y the vertical coordinate
  */
 public record Point(int x, int y) implements Comparable<Point> {
     /**
@@ -103,7 +103,7 @@ public record Point(int x, int y) implements Comparable<Point> {
     public int manhattanDistance(Point other) {
         Objects.requireNonNull(other);
 
-        return Math.abs(x - other.x) + (Math.abs(y - other.y));
+        return Math.abs(x - other.x) + Math.abs(y - other.y);
     }
 
     /**
@@ -134,8 +134,8 @@ public record Point(int x, int y) implements Comparable<Point> {
     public int compareTo(Point other) {
         Objects.requireNonNull(other);
 
-        return Comparator.comparing(Point::y)
-                .thenComparing(Point::x)
+        return Comparator.comparingInt(Point::y)
+                .thenComparingInt(Point::x)
                 .compare(this, other);
     }
 }

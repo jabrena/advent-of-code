@@ -18,7 +18,8 @@ class Houses implements Solver<Integer> {
         State state = new State(0, 0);
         visitedHouses.add(state.toPoint());
 
-        for (char move : line.toCharArray()) {
+        for (int i = 0; i < line.length(); i++) {
+            char move = line.charAt(i);
             state = state.move(Direction.fromSymbol(move));
             visitedHouses.add(state.toPoint());
         }

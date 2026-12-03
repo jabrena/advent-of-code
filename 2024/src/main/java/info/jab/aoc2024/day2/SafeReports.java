@@ -53,7 +53,7 @@ public class SafeReports implements Solver<Integer> {
         return IntStream.range(0, param.size())
             .anyMatch(skip -> {
                 List<Integer> clean = new ArrayList<>(param);
-                clean.remove(skip);
+                clean.remove(/* index */ skip);
                 return isSafePart1.test(clean);
             });
     };

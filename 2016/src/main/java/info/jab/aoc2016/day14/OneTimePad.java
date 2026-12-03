@@ -5,6 +5,7 @@ import info.jab.aoc.Solver;
 
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.IntStream;
@@ -121,7 +122,7 @@ public final class OneTimePad implements Solver<Integer> {
         
         String hash(String input) {
             md.reset();
-            md.update(input.getBytes());
+            md.update(input.getBytes(StandardCharsets.UTF_8));
             return bytesToHex(md.digest());
         }
         

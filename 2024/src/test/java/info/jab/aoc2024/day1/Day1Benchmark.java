@@ -14,16 +14,16 @@ public class Day1Benchmark { //NOSONAR java:S5786 - JMH @State annotation requir
 
     @Benchmark
     public void alternative1(St st) {
-        st.historianHysteria.loadFle.andThen(st.historianHysteria.splitInto2Lists).apply(st.fileName);
+        var _ = st.historianHysteria.loadFle.andThen(st.historianHysteria.splitInto2Lists).apply(st.fileName);
     }
 
     @Benchmark
     public void alternative2(St st) {
-        st.historianHysteria.loadFle.andThen(st.historianHysteria.splitInto2Lists2).apply(st.fileName);
+        var _ = st.historianHysteria.loadFle.andThen(st.historianHysteria.splitInto2Lists2).apply(st.fileName);
     }
 
     @Benchmark
     public void alternative3(St st) {
-        st.historianHysteria.loadFle.andThen(st.historianHysteria.splitInto2Lists3).apply(st.fileName);
+        var _ = st.historianHysteria.loadFle.andThen(st.historianHysteria.splitInto2Lists3).apply(st.fileName);
     }
 }

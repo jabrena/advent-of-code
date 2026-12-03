@@ -1,5 +1,6 @@
 package info.jab.aoc2015.day19;
 
+import com.google.common.base.Splitter;
 import com.putoet.resources.ResourceLines;
 import info.jab.aoc.Solver;
 
@@ -12,6 +13,7 @@ import java.util.stream.IntStream;
 public final class MoleculeReplacement implements Solver<Integer> {
 
     private static final String REPLACEMENT_SEPARATOR = " => ";
+    private static final Splitter REPLACEMENT_SPLITTER = Splitter.on(REPLACEMENT_SEPARATOR);
     private static final int MAX_STEPS = 1000;
     private static final int MAX_ATTEMPTS = 100;
     private static final String TARGET_MOLECULE = "e";
@@ -39,8 +41,8 @@ public final class MoleculeReplacement implements Solver<Integer> {
                 .map(String::trim)
                 .filter(line -> !line.isEmpty() && line.contains(REPLACEMENT_SEPARATOR))
                 .map(line -> {
-                    final String[] parts = line.split(REPLACEMENT_SEPARATOR);
-                    return new ReplacementRule(parts[0], parts[1]);
+                    final List<String> parts = REPLACEMENT_SPLITTER.splitToList(line);
+                    return new ReplacementRule(parts.get(0), parts.get(1));
                 })
                 .collect(java.util.stream.Collectors.groupingBy(
                         ReplacementRule::from,

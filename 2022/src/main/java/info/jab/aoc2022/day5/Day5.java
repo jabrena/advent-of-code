@@ -12,6 +12,7 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.regex.Pattern;
 import java.util.stream.IntStream;
+import java.util.StringTokenizer;
 
 /**
  * Solution for AOC 2022, Day 5
@@ -20,18 +21,22 @@ import java.util.stream.IntStream;
  */
 public class Day5 implements Day<String> {
 
-    private static final Pattern GROUP_SEPARATOR_PATTERN = Pattern.compile("\n\n");
     private static final Pattern LINE_SEPARATOR_PATTERN = Pattern.compile("\n");
-    private static final Pattern SPACE_SEPARATOR_PATTERN = Pattern.compile(" ");
 
     // @formatter:off
     private record Command(Integer quantity, Integer from, Integer to) {
-        public static Command fromString(String str) {
-            var arr = SPACE_SEPARATOR_PATTERN.split(str);
+        private static Command fromString(String str) {
+            var tokens = new StringTokenizer(str);
+            tokens.nextToken();
+            int quantity = Integer.parseInt(tokens.nextToken());
+            tokens.nextToken();
+            int from = Integer.parseInt(tokens.nextToken()) - 1;
+            tokens.nextToken();
+            int to = Integer.parseInt(tokens.nextToken()) - 1;
             return new Command(
-                    Integer.parseInt(arr[1]),
-                    Integer.parseInt(arr[3]) - 1,
-                    Integer.parseInt(arr[5]) - 1);
+                    quantity,
+                    from,
+                    to);
         }
     }
 
@@ -97,12 +102,13 @@ public class Day5 implements Day<String> {
     private record Tuple(List<Deque<String>> stacks, List<Command> commands) {}
 
     private Function<String, Tuple> recreateStateFromFile = fileName -> {
-        var fileLoaded = ResourceLines.stream("/" + fileName)
-                .collect(java.util.stream.Collectors.joining("\n"));
-        var parts = GROUP_SEPARATOR_PATTERN.split(fileLoaded);
+        var fileLoaded = String.join("\n", ResourceLines.list("/" + fileName));
+        int separatorIndex = fileLoaded.indexOf("\n\n");
+        var stacksPart = fileLoaded.substring(0, separatorIndex);
+        var commandsPart = fileLoaded.substring(separatorIndex + 2);
 
-        var stacks = recreateStacks.apply(parts[0]);
-        var commands = recreateCommands.apply(parts[1]);
+        var stacks = recreateStacks.apply(stacksPart);
+        var commands = recreateCommands.apply(commandsPart);
 
         return new Tuple(stacks, commands);
     };

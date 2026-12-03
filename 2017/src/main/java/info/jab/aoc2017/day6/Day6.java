@@ -1,23 +1,23 @@
 package info.jab.aoc2017.day6;
 
+import com.google.common.base.Splitter;
 import info.jab.aoc.Day;
 import com.putoet.resources.ResourceLines;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.regex.Pattern;
 
 public class Day6 implements Day<Integer> {
 
     @Override
     public Integer getPart1Result(String fileName) {
         String line = ResourceLines.line(fileName).trim();
-        String[] parts = line.split("\\s+");
+        Iterable<String> parts = Splitter.on(Pattern.compile("\\s+")).omitEmptyStrings().split(line);
         List<Integer> banks = new ArrayList<>();
         for (String part : parts) {
-            if (!part.trim().isEmpty()) {
-                banks.add(Integer.parseInt(part.trim()));
-            }
+            banks.add(Integer.parseInt(part));
         }
         
         Set<List<Integer>> seen = new HashSet<>();
@@ -56,17 +56,14 @@ public class Day6 implements Day<Integer> {
     @Override
     public Integer getPart2Result(String fileName) {
         String line = ResourceLines.line(fileName).trim();
-        String[] parts = line.split("\\s+");
+        Iterable<String> parts = Splitter.on(Pattern.compile("\\s+")).omitEmptyStrings().split(line);
         List<Integer> banks = new ArrayList<>();
         for (String part : parts) {
-            if (!part.trim().isEmpty()) {
-                banks.add(Integer.parseInt(part.trim()));
-            }
+            banks.add(Integer.parseInt(part));
         }
         
         Set<List<Integer>> seen = new HashSet<>();
-        List<Integer> duplicateState = null;
-        int cycles = 0;
+        List<Integer> duplicateState;
         
         // First, find the duplicate state
         while (!seen.contains(banks)) {
@@ -93,12 +90,11 @@ public class Day6 implements Day<Integer> {
                 currentIndex = (currentIndex + 1) % banks.size();
             }
             
-            cycles++;
         }
         
         // Now we found the duplicate, save it and count cycles until we see it again
         duplicateState = new ArrayList<>(banks);
-        cycles = 0;
+        int cycleLength = 0;
         
         do {
             // Find the bank with the most blocks (ties go to lowest index)
@@ -122,9 +118,9 @@ public class Day6 implements Day<Integer> {
                 currentIndex = (currentIndex + 1) % banks.size();
             }
             
-            cycles++;
+            cycleLength++;
         } while (!banks.equals(duplicateState));
         
-        return cycles;
+        return cycleLength;
     }
 }

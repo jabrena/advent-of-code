@@ -24,7 +24,7 @@ class FrequencyDevice2 implements Solver<Integer> {
     }
 
     private record Tuple(Operation operation, int value) {
-        public static Tuple from(String change) {
+        private static Tuple from(String change) {
             if (change == null || change.isEmpty())
                 throw new IllegalArgumentException("Change cannot be null or empty");
                 
@@ -39,6 +39,7 @@ class FrequencyDevice2 implements Solver<Integer> {
         return tuple.operation() == Operation.PLUS ? tuple.value() : -tuple.value();
     }
 
+    @Override
     public Integer solvePartOne(String fileName) {
         var input = ResourceLines.list(fileName);
         return input.stream()

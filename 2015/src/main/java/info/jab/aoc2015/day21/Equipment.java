@@ -16,8 +16,8 @@ public record Equipment(Item weapon, Item armor, Item ring1, Item ring2) {
     /**
      * Converts equipment to a character with calculated stats.
      */
-    public Character toCharacter() {
-        return new Character(
+    public Combatant toCharacter() {
+        return new Combatant(
                 100,
                 weapon.damage() + armor.damage() + ring1.damage() + ring2.damage(),
                 weapon.armor() + armor.armor() + ring1.armor() + ring2.armor()

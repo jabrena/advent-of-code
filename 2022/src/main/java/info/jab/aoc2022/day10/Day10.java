@@ -2,13 +2,10 @@ package info.jab.aoc2022.day10;
 
 import com.putoet.resources.ResourceLines;
 import info.jab.aoc.Day;
-import java.util.regex.Pattern;
 import java.util.ArrayList;
 import java.util.List;
 
 public class Day10 implements Day<String> {
-
-    private static final Pattern SPACE_SEPARATOR_PATTERN = Pattern.compile(" ");
 
     record Tuple(Integer cycle, Integer value) {}
 
@@ -17,24 +14,26 @@ public class Day10 implements Day<String> {
         Integer cycle = 1;
         List<Tuple> list = new ArrayList<>();
         for (String line : data) {
-            String[] split = SPACE_SEPARATOR_PATTERN.split(line);
+            int separatorIndex = line.indexOf(' ');
+            String instruction = separatorIndex == -1 ? line : line.substring(0, separatorIndex);
 
             //Case: noop
-            if (Instructions.fromValue(split[0]) == Instructions.NOOP) {
+            if (Instructions.fromValue(instruction) == Instructions.NOOP) {
                 list.add(new Tuple(cycle, value));
                 cycle++;
-            } else if (Instructions.fromValue(split[0]) == Instructions.ADDX) {
+            } else if (Instructions.fromValue(instruction) == Instructions.ADDX) {
                 //Case: addx
                 list.add(new Tuple(cycle, value));
                 cycle++;
                 list.add(new Tuple(cycle, value));
                 cycle++;
-                value += Integer.parseInt(split[1]);
+                value += Integer.parseInt(line.substring(separatorIndex + 1));
             }
         }
         return list;
     }
 
+    @Override
     public String getPart1Result(String fileName) {
         //Source
         var source = ResourceLines.list("/" + fileName);
@@ -59,6 +58,7 @@ public class Day10 implements Day<String> {
         return String.valueOf(score);
     }
 
+    @Override
     public String getPart2Result(String fileName) {
         //Source
         var list = ResourceLines.list("/" + fileName);

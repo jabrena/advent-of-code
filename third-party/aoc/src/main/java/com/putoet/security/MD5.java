@@ -2,6 +2,7 @@ package com.putoet.security;
 
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.nio.charset.StandardCharsets;
 
 /**
  * MD5 hash utility class
@@ -22,7 +23,7 @@ public class MD5 {
             // Suppressed: MD5 is intentionally provided for Advent of Code challenges
             @SuppressWarnings("java:S4790")
             final var md = MessageDigest.getInstance("MD5");
-            md.update(text.getBytes());
+            md.update(text.getBytes(StandardCharsets.UTF_8));
             final var digest = md.digest();
             return bytesToHex(digest);
         } catch (NoSuchAlgorithmException exc) {

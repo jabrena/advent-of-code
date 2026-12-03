@@ -7,9 +7,9 @@ import java.util.function.UnaryOperator;
 
 /**
  * A (comparable) point in a 3D grid. Points are by default ordered by Z, then by Y and then by X.
- * @param x
- * @param y
- * @param z
+ * @param x the horizontal coordinate
+ * @param y the vertical coordinate
+ * @param z the depth coordinate
  */
 public record Point3D(int x, int y, int z) implements Comparable<Point3D> {
     /**
@@ -122,9 +122,9 @@ public record Point3D(int x, int y, int z) implements Comparable<Point3D> {
 
     @Override
     public int compareTo(Point3D other) {
-        return Comparator.comparing(Point3D::z)
-                .thenComparing(Point3D::y)
-                .thenComparing(Point3D::x)
+        return Comparator.comparingInt(Point3D::z)
+                .thenComparingInt(Point3D::y)
+                .thenComparingInt(Point3D::x)
                 .compare(this, other);
     }
 }

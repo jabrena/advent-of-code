@@ -1,7 +1,7 @@
 package info.jab.aoc2024.day10;
 
+import java.util.ArrayDeque;
 import java.util.HashSet;
-import java.util.LinkedList;
 import java.util.Queue;
 import java.util.Set;
 
@@ -33,7 +33,7 @@ public class LavaHikingTrails2 implements Solver<Integer> {
 
     private int calculateTrailheadScoreBFS(char[][] map, int startRow, int startCol) {
         Set<String> reachableNines = new HashSet<>();
-        Queue<int[]> queue = new LinkedList<>();
+        Queue<int[]> queue = new ArrayDeque<>();
         Set<String> visited = new HashSet<>();
 
         // Start BFS from the trailhead
@@ -71,7 +71,7 @@ public class LavaHikingTrails2 implements Solver<Integer> {
     private int calculateTrailheadRatingBFS(char[][] map, int startRow, int startCol) {
         int distinctTrailCount = 0;
 
-        Queue<int[]> queue = new LinkedList<>();
+        Queue<int[]> queue = new ArrayDeque<>();
         queue.add(new int[]{startRow, startCol, 0});
         while (!queue.isEmpty()) {
             int[] current = queue.poll();

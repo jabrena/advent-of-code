@@ -5,7 +5,6 @@ import info.jab.aoc.Day;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.regex.Pattern;
-import java.util.stream.Collectors;
 import java.util.stream.LongStream;
 
 /**
@@ -31,15 +30,13 @@ public class Day1 implements Day<Long> {
 
     @Override
     public Long getPart1Result(String fileName) {
-        var fileLoaded = ResourceLines.stream("/" + fileName)
-                .collect(Collectors.joining("\n"));
+        var fileLoaded = String.join("\n", ResourceLines.list("/" + fileName));
         return this.processData(fileLoaded, 1);
     }
 
     @Override
     public Long getPart2Result(String fileName) {
-        var fileLoaded = ResourceLines.stream("/" + fileName)
-                .collect(Collectors.joining("\n"));
+        var fileLoaded = String.join("\n", ResourceLines.list("/" + fileName));
         return this.processData(fileLoaded, 3);
     }
 }

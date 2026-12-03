@@ -28,7 +28,8 @@ public class Guardian {
 
     public void walk() {
         try {
-            if(direction == Direction.NORTH) {
+            switch (direction) {
+            case NORTH -> {
                 while(map.get(point.x(), point.y()) != obstacleSymbol) {
                     map.set(point.x(), point.y(), walked);
                     point = point.sub(Point.NORTH);
@@ -40,7 +41,8 @@ public class Guardian {
                         map.set(point.x(), point.y(), walked);
                     }
                 }
-            } else if (direction == Direction.RIGHT) {
+            }
+            case RIGHT -> {
                 while(map.get(point.x(), point.y()) != obstacleSymbol) {
                     map.set(point.x(), point.y(), walked);
                     point = point.add(Point.EAST);
@@ -52,7 +54,8 @@ public class Guardian {
                         map.set(point.x(), point.y(), walked);
                     }
                 }
-            } else if (direction == Direction.SOUTH) {
+            }
+            case SOUTH -> {
                 while(map.get(point.x(), point.y()) != obstacleSymbol) {
                     map.set(point.x(), point.y(), walked);
                     point = point.sub(Point.SOUTH);
@@ -64,7 +67,8 @@ public class Guardian {
                         map.set(point.x(), point.y(), walked);
                     }
                 }
-            } else if (direction == Direction.LEFT) {
+            }
+            case LEFT -> {
                 while(map.get(point.x(), point.y()) != obstacleSymbol) {
                     map.set(point.x(), point.y(), walked);
                     point = point.sub(Point.EAST);
@@ -76,6 +80,7 @@ public class Guardian {
                         map.set(point.x(), point.y(), walked);
                     }
                 }
+            }
             }
 
             iterations ++;

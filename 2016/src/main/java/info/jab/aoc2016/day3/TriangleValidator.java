@@ -1,15 +1,19 @@
 package info.jab.aoc2016.day3;
 
+import com.google.common.base.Splitter;
 import com.putoet.resources.ResourceLines;
 import info.jab.aoc.Solver;
 
 import java.util.List;
+import java.util.regex.Pattern;
 
 /**
  * Solver for Day 3: Squares With Three Sides
  * Validates triangles by checking if three sides can form a valid triangle.
  */
 public final class TriangleValidator implements Solver<Integer> {
+
+    private static final Splitter SIDE_SPLITTER = Splitter.on(Pattern.compile("\\s+"));
 
     @Override
     public Integer solvePartOne(final String fileName) {
@@ -19,11 +23,11 @@ public final class TriangleValidator implements Solver<Integer> {
         
         for (String line : lines) {
             // Parse the three sides from the line
-            String[] parts = line.trim().split("\\s+");
-            if (parts.length == 3) {
-                int side1 = Integer.parseInt(parts[0]);
-                int side2 = Integer.parseInt(parts[1]);
-                int side3 = Integer.parseInt(parts[2]);
+            List<String> parts = SIDE_SPLITTER.splitToList(line.trim());
+            if (parts.size() == 3) {
+                int side1 = Integer.parseInt(parts.get(0));
+                int side2 = Integer.parseInt(parts.get(1));
+                int side3 = Integer.parseInt(parts.get(2));
                 
                 // Check if it's a valid triangle
                 if (isValidTriangle(side1, side2, side3)) {
@@ -45,16 +49,16 @@ public final class TriangleValidator implements Solver<Integer> {
         for (int i = 0; i < lines.size(); i += 3) {
             if (i + 2 < lines.size()) {
                 // Parse three consecutive lines
-                String[] line1Parts = lines.get(i).trim().split("\\s+");
-                String[] line2Parts = lines.get(i + 1).trim().split("\\s+");
-                String[] line3Parts = lines.get(i + 2).trim().split("\\s+");
+                List<String> line1Parts = SIDE_SPLITTER.splitToList(lines.get(i).trim());
+                List<String> line2Parts = SIDE_SPLITTER.splitToList(lines.get(i + 1).trim());
+                List<String> line3Parts = SIDE_SPLITTER.splitToList(lines.get(i + 2).trim());
                 
-                if (line1Parts.length >= 3 && line2Parts.length >= 3 && line3Parts.length >= 3) {
+                if (line1Parts.size() >= 3 && line2Parts.size() >= 3 && line3Parts.size() >= 3) {
                     // Check each column as a triangle
                     for (int col = 0; col < 3; col++) {
-                        int side1 = Integer.parseInt(line1Parts[col]);
-                        int side2 = Integer.parseInt(line2Parts[col]);
-                        int side3 = Integer.parseInt(line3Parts[col]);
+                        int side1 = Integer.parseInt(line1Parts.get(col));
+                        int side2 = Integer.parseInt(line2Parts.get(col));
+                        int side3 = Integer.parseInt(line3Parts.get(col));
                         
                         if (isValidTriangle(side1, side2, side3)) {
                             validTriangles++;

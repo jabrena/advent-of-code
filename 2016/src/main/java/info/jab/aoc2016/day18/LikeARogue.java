@@ -72,8 +72,8 @@ public final class LikeARogue implements Solver<Integer> {
      */
     private int countSafeInRow(final String row) {
         int count = 0;
-        for (char c : row.toCharArray()) {
-            if (c == '.') {
+        for (int i = 0; i < row.length(); i++) {
+            if (row.charAt(i) == '.') {
                 count++;
             }
         }
